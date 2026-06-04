@@ -1,0 +1,1222 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="title" content="CRMsystems — Jeder Kontakt, jeder Termin, jede Info an einem Ort">
+  <meta name="description" content="CRMsystems baut dir ein CRM, das alle Kundendaten zentralisiert, jede Interaktion dokumentiert und kein Follow-up mehr vergessen lässt. Für KMUs im DACH-Raum.">
+  <title>CRMsystems — Jeder Kontakt, jeder Termin, jede Info an einem Ort</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+    :root {
+      --primary: #0A0F1C;
+      --primary-light: #111827;
+      --white: #FFFFFF;
+      --accent: #2563EB;
+      --accent-hover: #1D4ED8;
+      --cyan: #06B6D4;
+      --support: #F1F5F9;
+      --success: #10B981;
+      --warning: #F59E0B;
+      --text-muted: #94A3B8;
+      --text-secondary: #CBD5E1;
+      --border: rgba(255,255,255,0.08);
+      --glass: rgba(255,255,255,0.04);
+      --glass-border: rgba(255,255,255,0.1);
+      --radius: 16px;
+      --radius-sm: 10px;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      background: var(--primary);
+      color: var(--white);
+      font-size: 17px;
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+    }
+
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    /* ── NAV ── */
+    nav {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 100;
+      padding: 18px 0;
+      transition: background 0.3s, box-shadow 0.3s, padding 0.3s;
+    }
+    nav.scrolled {
+      background: rgba(10,15,28,0.92);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      box-shadow: 0 1px 0 var(--border);
+      padding: 12px 0;
+    }
+    nav .container {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .logo {
+      font-size: 22px;
+      font-weight: 800;
+      letter-spacing: -0.5px;
+      color: var(--white);
+      text-decoration: none;
+    }
+    .logo span { color: var(--accent); }
+    .nav-cta {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 10px 22px;
+      background: var(--accent);
+      color: var(--white);
+      border: none;
+      border-radius: 50px;
+      font-size: 14px;
+      font-weight: 600;
+      text-decoration: none;
+      cursor: pointer;
+      transition: background 0.2s, transform 0.2s;
+    }
+    .nav-cta:hover { background: var(--accent-hover); transform: translateY(-1px); }
+
+    /* ── BUTTONS ── */
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 18px 36px;
+      background: var(--accent);
+      color: var(--white);
+      border: none;
+      border-radius: 50px;
+      font-size: 17px;
+      font-weight: 700;
+      text-decoration: none;
+      cursor: pointer;
+      transition: all 0.25s;
+      box-shadow: 0 0 0 0 rgba(37,99,235,0.3);
+    }
+    .btn-primary:hover {
+      background: var(--accent-hover);
+      transform: translateY(-2px);
+      box-shadow: 0 8px 30px rgba(37,99,235,0.35);
+    }
+    .btn-primary svg { width: 18px; height: 18px; }
+
+    /* ── SECTION SHARED ── */
+    section { padding: 100px 0; }
+    .section-label {
+      display: inline-block;
+      font-size: 13px;
+      font-weight: 600;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 16px;
+    }
+    .section-title {
+      font-size: clamp(30px, 4.5vw, 48px);
+      font-weight: 800;
+      line-height: 1.15;
+      letter-spacing: -0.5px;
+      margin-bottom: 20px;
+    }
+    .section-subtitle {
+      font-size: 18px;
+      color: var(--text-secondary);
+      max-width: 640px;
+      line-height: 1.7;
+    }
+
+    /* ── HERO ── */
+    .hero {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      padding-top: 80px;
+      position: relative;
+      overflow: hidden;
+    }
+    .hero::before {
+      content: '';
+      position: absolute;
+      top: -40%;
+      right: -20%;
+      width: 800px;
+      height: 800px;
+      background: radial-gradient(circle, rgba(37,99,235,0.12) 0%, transparent 70%);
+      pointer-events: none;
+    }
+    .hero .container {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 60px;
+      align-items: center;
+    }
+    .hero-content { position: relative; z-index: 2; }
+    .hero h1 {
+      font-size: clamp(34px, 5vw, 56px);
+      font-weight: 800;
+      line-height: 1.1;
+      letter-spacing: -1px;
+      margin-bottom: 24px;
+    }
+    .hero h1 .highlight {
+      background: linear-gradient(135deg, var(--accent), var(--cyan));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+    .hero-sub {
+      font-size: 18px;
+      color: var(--text-secondary);
+      line-height: 1.7;
+      margin-bottom: 36px;
+      max-width: 540px;
+    }
+    .hero-trust {
+      margin-top: 28px;
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+    .hero-trust span {
+      font-size: 14px;
+      color: var(--text-muted);
+    }
+    .trust-badges {
+      display: flex;
+      gap: 6px;
+    }
+    .trust-badge {
+      padding: 6px 14px;
+      background: var(--glass);
+      border: 1px solid var(--glass-border);
+      border-radius: 50px;
+      font-size: 13px;
+      color: var(--text-muted);
+    }
+
+    /* Hero Visual */
+    .hero-visual {
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .hero-graphic {
+      width: 100%;
+      max-width: 520px;
+      aspect-ratio: 1;
+      position: relative;
+    }
+    .hero-graphic .ring {
+      position: absolute;
+      border: 1px solid var(--glass-border);
+      border-radius: 50%;
+      animation: spin 40s linear infinite;
+    }
+    .hero-graphic .ring-1 { inset: 0; }
+    .hero-graphic .ring-2 { inset: 15%; animation-direction: reverse; animation-duration: 30s; }
+    .hero-graphic .ring-3 { inset: 30%; animation-duration: 20s; }
+    @keyframes spin { to { transform: rotate(360deg); } }
+
+    .hero-graphic .node {
+      position: absolute;
+      width: 56px;
+      height: 56px;
+      background: var(--glass);
+      border: 1px solid var(--glass-border);
+      border-radius: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      backdrop-filter: blur(8px);
+      z-index: 2;
+    }
+    .hero-graphic .node svg { width: 24px; height: 24px; color: var(--accent); }
+    .hero-graphic .node:nth-child(4) { top: 5%; left: 50%; transform: translateX(-50%); }
+    .hero-graphic .node:nth-child(5) { top: 50%; right: 2%; transform: translateY(-50%); }
+    .hero-graphic .node:nth-child(6) { bottom: 5%; left: 50%; transform: translateX(-50%); }
+    .hero-graphic .node:nth-child(7) { top: 50%; left: 2%; transform: translateY(-50%); }
+    .hero-graphic .node:nth-child(8) { top: 18%; right: 12%; }
+    .hero-graphic .node:nth-child(9) { bottom: 18%; left: 12%; }
+
+    .hero-graphic .center-badge {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      width: 120px;
+      height: 120px;
+      background: linear-gradient(135deg, var(--accent), var(--cyan));
+      border-radius: 28px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      z-index: 3;
+      box-shadow: 0 0 60px rgba(37,99,235,0.3);
+    }
+    .center-badge svg { width: 36px; height: 36px; color: #fff; margin-bottom: 4px; }
+    .center-badge span { font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 1px; }
+
+    /* ── PROBLEM / VERGLEICH ── */
+    .problems { background: var(--primary-light); }
+    .problems-header { text-align: center; max-width: 720px; margin: 0 auto; }
+    .problems-header .section-subtitle { margin: 0 auto; }
+    .compare {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 24px;
+      margin-top: 48px;
+    }
+    .compare-col {
+      border-radius: var(--radius);
+      border: 1px solid var(--glass-border);
+      padding: 32px 28px;
+    }
+    .compare-bad { background: rgba(245,158,11,0.05); border-color: rgba(245,158,11,0.2); }
+    .compare-good { background: rgba(16,185,129,0.06); border-color: rgba(16,185,129,0.25); }
+    .compare-tag {
+      display: inline-block;
+      font-size: 13px;
+      font-weight: 700;
+      letter-spacing: 0.5px;
+      text-transform: uppercase;
+      padding: 6px 14px;
+      border-radius: 50px;
+      margin-bottom: 24px;
+    }
+    .compare-bad .compare-tag { background: rgba(245,158,11,0.12); color: var(--warning); }
+    .compare-good .compare-tag { background: rgba(16,185,129,0.12); color: var(--success); }
+    .compare-list { list-style: none; display: flex; flex-direction: column; gap: 18px; }
+    .compare-list li {
+      display: flex;
+      gap: 12px;
+      align-items: flex-start;
+      font-size: 15px;
+      line-height: 1.55;
+      color: var(--text-secondary);
+    }
+    .compare-list svg { width: 20px; height: 20px; flex-shrink: 0; margin-top: 1px; }
+    .compare-bad .compare-list svg { color: var(--warning); }
+    .compare-good .compare-list svg { color: var(--success); }
+
+    /* ── SOLUTION ── */
+    .solution { position: relative; }
+    .solution::before {
+      content: '';
+      position: absolute;
+      top: 20%;
+      left: -10%;
+      width: 500px;
+      height: 500px;
+      background: radial-gradient(circle, rgba(6,182,212,0.08) 0%, transparent 70%);
+      pointer-events: none;
+    }
+    .solution-header {
+      text-align: center;
+      margin-bottom: 60px;
+    }
+    .solution-header .section-subtitle { margin: 0 auto; }
+    .solution-features {
+      display: flex;
+      flex-direction: column;
+      gap: 72px;
+      margin-top: 64px;
+    }
+    .feature-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 56px;
+      align-items: center;
+    }
+    .feature-row:nth-child(even) .feature-visual { order: 2; }
+    .feature-visual {
+      aspect-ratio: 16 / 11;
+      border-radius: var(--radius);
+      background: linear-gradient(135deg, rgba(37,99,235,0.14), rgba(6,182,212,0.07));
+      border: 1px solid var(--glass-border);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      overflow: hidden;
+    }
+    .feature-visual::before {
+      content: '';
+      position: absolute;
+      width: 260px;
+      height: 260px;
+      background: radial-gradient(circle, rgba(37,99,235,0.22) 0%, transparent 70%);
+    }
+    .feature-visual svg { width: 76px; height: 76px; color: var(--accent); position: relative; z-index: 1; }
+    .feature-step {
+      display: inline-block;
+      font-size: 13px;
+      font-weight: 700;
+      letter-spacing: 1.5px;
+      color: var(--accent);
+      margin-bottom: 10px;
+    }
+    .feature-text h3 {
+      font-size: clamp(22px, 2.6vw, 28px);
+      font-weight: 700;
+      line-height: 1.2;
+      margin-bottom: 14px;
+    }
+    .feature-text p {
+      font-size: 16px;
+      color: var(--text-muted);
+      line-height: 1.75;
+    }
+
+    /* ── STEPS ── */
+    .steps { background: var(--support); color: var(--primary); }
+    .steps .section-label { color: var(--accent); }
+    .steps .section-subtitle { color: #475569; }
+    .steps-header { text-align: center; margin-bottom: 64px; }
+    .steps-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 40px;
+      position: relative;
+    }
+    .steps-grid::before {
+      content: '';
+      position: absolute;
+      top: 44px;
+      left: 16%;
+      right: 16%;
+      height: 2px;
+      background: linear-gradient(90deg, var(--accent), var(--cyan));
+      opacity: 0.3;
+    }
+    .step {
+      text-align: center;
+      position: relative;
+    }
+    .step-number {
+      width: 88px;
+      height: 88px;
+      margin: 0 auto 24px;
+      background: var(--white);
+      border: 2px solid var(--accent);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 32px;
+      font-weight: 800;
+      color: var(--accent);
+      position: relative;
+      z-index: 2;
+      box-shadow: 0 4px 20px rgba(37,99,235,0.12);
+    }
+    .step h3 {
+      font-size: 22px;
+      font-weight: 700;
+      margin-bottom: 12px;
+    }
+    .step p {
+      font-size: 15px;
+      color: #64748B;
+      line-height: 1.7;
+      max-width: 320px;
+      margin: 0 auto;
+    }
+
+    /* ── PROOF ── */
+    .proof { position: relative; }
+    .proof-header { text-align: center; margin-bottom: 60px; }
+    .featured-testimonial {
+      max-width: 840px;
+      margin: 0 auto 64px;
+      background: var(--glass);
+      border: 1px solid var(--glass-border);
+      border-radius: var(--radius);
+      padding: 56px 56px 48px;
+      position: relative;
+      text-align: center;
+      overflow: hidden;
+    }
+    .featured-testimonial .quote-mark {
+      font-size: 140px;
+      font-weight: 800;
+      color: rgba(37,99,235,0.12);
+      line-height: 1;
+      position: absolute;
+      top: 8px;
+      left: 36px;
+      pointer-events: none;
+    }
+    .featured-testimonial .badge {
+      display: inline-block;
+      padding: 7px 16px;
+      background: rgba(16,185,129,0.1);
+      border: 1px solid rgba(16,185,129,0.25);
+      border-radius: 50px;
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--success);
+      margin-bottom: 28px;
+      position: relative;
+    }
+    .featured-testimonial blockquote {
+      font-size: clamp(20px, 2.4vw, 26px);
+      color: var(--white);
+      line-height: 1.55;
+      font-style: italic;
+      font-weight: 500;
+      margin-bottom: 32px;
+      position: relative;
+    }
+    .testimonial-author {
+      font-size: 14px;
+      color: var(--text-muted);
+    }
+    .testimonial-author strong {
+      color: var(--white);
+      font-weight: 600;
+      display: block;
+      margin-bottom: 2px;
+    }
+
+    .stats-bar {
+      display: flex;
+      justify-content: center;
+      gap: 48px;
+      flex-wrap: wrap;
+      padding-top: 40px;
+      border-top: 1px solid var(--border);
+    }
+    .stat { text-align: center; }
+    .stat-number {
+      font-size: 36px;
+      font-weight: 800;
+      background: linear-gradient(135deg, var(--accent), var(--cyan));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+    .stat-label { font-size: 14px; color: var(--text-muted); margin-top: 4px; }
+
+    /* ── WER WIR SIND ── */
+    .about-main {
+      display: grid;
+      grid-template-columns: 0.85fr 1fr;
+      gap: 56px;
+      align-items: center;
+    }
+    .about-photo {
+      aspect-ratio: 4 / 5;
+      border-radius: var(--radius);
+      background: linear-gradient(135deg, rgba(37,99,235,0.12), rgba(6,182,212,0.07));
+      border: 1px dashed var(--glass-border);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      color: var(--text-muted);
+    }
+    .about-photo svg { width: 64px; height: 64px; opacity: 0.5; }
+    .about-photo span { font-size: 13px; }
+    .about-content .section-title { font-size: clamp(26px, 3.4vw, 38px); margin-top: 12px; }
+    .about-lead {
+      font-size: 18px;
+      color: var(--text-secondary);
+      line-height: 1.75;
+      margin-bottom: 16px;
+    }
+    .about-content p { color: var(--text-muted); line-height: 1.75; }
+    .about-signature { margin-top: 28px; }
+    .about-signature strong { display: block; color: var(--white); font-size: 16px; }
+    .about-signature span { font-size: 14px; color: var(--text-muted); }
+    .values {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 40px;
+      margin-top: 72px;
+      padding-top: 56px;
+      border-top: 1px solid var(--border);
+    }
+    .value-icon {
+      width: 48px;
+      height: 48px;
+      border-radius: 12px;
+      background: rgba(37,99,235,0.1);
+      border: 1px solid rgba(37,99,235,0.2);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 16px;
+    }
+    .value-icon svg { width: 22px; height: 22px; color: var(--accent); }
+    .value h4 { font-size: 17px; font-weight: 700; margin-bottom: 8px; }
+    .value p { font-size: 14px; color: var(--text-muted); line-height: 1.65; }
+
+    /* ── FAQ ── */
+    .faq { background: var(--primary-light); }
+    .faq-header { text-align: center; margin-bottom: 48px; }
+    .faq-list {
+      max-width: 780px;
+      margin: 0 auto;
+    }
+    .faq-item {
+      border-bottom: 1px solid var(--border);
+    }
+    .faq-question {
+      width: 100%;
+      background: none;
+      border: none;
+      padding: 24px 0;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      cursor: pointer;
+      text-align: left;
+      font-family: inherit;
+      font-size: 17px;
+      font-weight: 600;
+      color: var(--white);
+      transition: color 0.2s;
+    }
+    .faq-question:hover { color: var(--accent); }
+    .faq-question .icon {
+      width: 28px;
+      height: 28px;
+      flex-shrink: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: transform 0.3s;
+    }
+    .faq-question .icon svg { width: 18px; height: 18px; color: var(--accent); }
+    .faq-item.open .faq-question .icon { transform: rotate(45deg); }
+    .faq-answer {
+      max-height: 0;
+      overflow: hidden;
+      transition: max-height 0.35s ease, padding 0.35s;
+    }
+    .faq-item.open .faq-answer { max-height: 300px; }
+    .faq-answer p {
+      padding-bottom: 24px;
+      font-size: 15px;
+      color: var(--text-muted);
+      line-height: 1.7;
+    }
+
+    /* ── FINAL CTA ── */
+    .final-cta {
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+    .final-cta::before {
+      content: '';
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      width: 600px;
+      height: 600px;
+      background: radial-gradient(circle, rgba(37,99,235,0.1) 0%, transparent 70%);
+      pointer-events: none;
+    }
+    .final-cta .section-title { max-width: 600px; margin: 0 auto 16px; }
+    .final-cta .section-subtitle { margin: 0 auto 40px; text-align: center; }
+    .final-cta .contact-alt {
+      margin-top: 24px;
+      font-size: 15px;
+      color: var(--text-muted);
+    }
+    .final-cta .contact-alt a {
+      color: var(--accent);
+      text-decoration: none;
+    }
+    .final-cta .contact-alt a:hover { text-decoration: underline; }
+
+    /* ── FOOTER ── */
+    footer {
+      padding: 40px 0;
+      border-top: 1px solid var(--border);
+    }
+    footer .container {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 16px;
+    }
+    .footer-links {
+      display: flex;
+      gap: 24px;
+    }
+    .footer-links a {
+      font-size: 14px;
+      color: var(--text-muted);
+      text-decoration: none;
+      transition: color 0.2s;
+    }
+    .footer-links a:hover { color: var(--white); }
+    .footer-copy {
+      font-size: 13px;
+      color: var(--text-muted);
+    }
+    .footer-social {
+      display: flex;
+      gap: 12px;
+    }
+    .footer-social a {
+      width: 36px;
+      height: 36px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border: 1px solid var(--border);
+      border-radius: 50%;
+      color: var(--text-muted);
+      transition: color 0.2s, border-color 0.2s;
+    }
+    .footer-social a:hover { color: var(--white); border-color: var(--accent); }
+    .footer-social svg { width: 16px; height: 16px; }
+
+    /* ── SCROLL ANIMATION ── */
+    .reveal {
+      opacity: 0;
+      transform: translateY(30px);
+      transition: opacity 0.6s ease, transform 0.6s ease;
+    }
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* ── RESPONSIVE ── */
+    @media (max-width: 1024px) {
+      .hero .container { grid-template-columns: 1fr; text-align: center; }
+      .hero-sub { margin: 0 auto 36px; }
+      .hero-trust { justify-content: center; }
+      .hero-visual { margin-top: 40px; }
+      .hero-graphic { max-width: 380px; }
+      .about-main { gap: 40px; }
+    }
+
+    @media (max-width: 768px) {
+      section { padding: 72px 0; }
+      .compare,
+      .steps-grid,
+      .values {
+        grid-template-columns: 1fr;
+        gap: 24px;
+      }
+      .feature-row { grid-template-columns: 1fr; gap: 24px; }
+      .feature-row:nth-child(even) .feature-visual { order: 0; }
+      .about-main { grid-template-columns: 1fr; gap: 32px; }
+      .values { margin-top: 48px; padding-top: 40px; }
+      .steps-grid::before { display: none; }
+      .stats-bar { gap: 32px; }
+      .stat-number { font-size: 28px; }
+      footer .container { flex-direction: column; text-align: center; }
+      .hero-graphic { max-width: 300px; }
+    }
+
+    /* ── COOKIE PLACEHOLDER ── */
+    .cookie-banner {
+      display: none;
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      background: var(--primary-light);
+      border-top: 1px solid var(--border);
+      padding: 20px;
+      z-index: 200;
+    }
+    .cookie-banner.show { display: block; }
+    .cookie-banner .container {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+      flex-wrap: wrap;
+    }
+    .cookie-banner p { font-size: 14px; color: var(--text-muted); flex: 1; }
+    .cookie-banner .cookie-actions { display: flex; gap: 12px; }
+    .cookie-btn {
+      padding: 10px 20px;
+      border-radius: 50px;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+      border: none;
+      font-family: inherit;
+      transition: all 0.2s;
+    }
+    .cookie-accept { background: var(--accent); color: #fff; }
+    .cookie-accept:hover { background: var(--accent-hover); }
+    .cookie-decline { background: transparent; color: var(--text-muted); border: 1px solid var(--border); }
+    .cookie-decline:hover { border-color: var(--text-muted); }
+  </style>
+</head>
+<body>
+
+  <!-- NAV -->
+  <nav id="nav">
+    <div class="container">
+      <a href="#" class="logo">CRM<span>systems</span></a>
+      <a href="#booking" class="nav-cta">Erstberatung buchen
+        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5 21 12m0 0-7.5 7.5M21 12H3"/></svg>
+      </a>
+    </div>
+  </nav>
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="container">
+      <div class="hero-content">
+        <h1>Jeder Kontakt, jeder Termin, jede Info — <span class="highlight">an einem Ort, der mitdenkt</span></h1>
+        <p class="hero-sub">Wir bauen dir ein CRM, in dem alle Kundendaten zentral liegen, jede Interaktion automatisch dokumentiert wird und kein Follow-up mehr untergeht — damit du dich um deine Kunden kümmerst statt um Notizzettel.</p>
+        <a href="#booking" class="btn-primary">
+          Kostenlose Erstberatung buchen
+          <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5 21 12m0 0-7.5 7.5M21 12H3"/></svg>
+        </a>
+        <div class="hero-trust">
+          <span>Unverbindlich · 30 Minuten · Kein Verkaufsdruck</span>
+        </div>
+        <div class="hero-trust">
+          <div class="trust-badges">
+            <span class="trust-badge">DSGVO-konform</span>
+            <span class="trust-badge">DACH-Raum</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="hero-visual">
+        <div class="hero-graphic">
+          <div class="ring ring-1"></div>
+          <div class="ring ring-2"></div>
+          <div class="ring ring-3"></div>
+          <!-- Nodes -->
+          <div class="node">
+            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M15.75 6a3.75 3.75 0 1 1-7.5 0 3.75 3.75 0 0 1 7.5 0ZM4.501 20.118a7.5 7.5 0 0 1 14.998 0A17.933 17.933 0 0 1 12 21.75c-2.676 0-5.216-.584-7.499-1.632Z"/></svg>
+          </div>
+          <div class="node">
+            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M6.75 3v2.25M17.25 3v2.25M3 18.75V7.5a2.25 2.25 0 0 1 2.25-2.25h13.5A2.25 2.25 0 0 1 21 7.5v11.25m-18 0A2.25 2.25 0 0 0 5.25 21h13.5A2.25 2.25 0 0 0 21 18.75m-18 0v-7.5A2.25 2.25 0 0 1 5.25 9h13.5A2.25 2.25 0 0 1 21 11.25v7.5m-9-6h.008v.008H12v-.008ZM12 15h.008v.008H12V15Zm0 2.25h.008v.008H12v-.008ZM9.75 15h.008v.008H9.75V15Zm0 2.25h.008v.008H9.75v-.008ZM7.5 15h.008v.008H7.5V15Zm0 2.25h.008v.008H7.5v-.008Zm6.75-4.5h.008v.008h-.008v-.008Zm0 2.25h.008v.008h-.008V15Zm0 2.25h.008v.008h-.008v-.008Zm2.25-4.5h.008v.008H16.5v-.008Zm0 2.25h.008v.008H16.5V15Z"/></svg>
+          </div>
+          <div class="node">
+            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M2.25 12.76c0 1.6 1.123 2.994 2.707 3.227 1.087.16 2.185.283 3.293.369V21l4.184-4.183a1.14 1.14 0 0 1 .778-.332 48.294 48.294 0 0 0 5.83-.498c1.585-.233 2.708-1.626 2.708-3.228V6.741c0-1.602-1.123-2.995-2.707-3.228A48.394 48.394 0 0 0 12 3c-2.392 0-4.744.175-7.043.513C3.373 3.746 2.25 5.14 2.25 6.741v6.018Z"/></svg>
+          </div>
+          <div class="node">
+            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M12 6v6h4.5m4.5 0a9 9 0 1 1-18 0 9 9 0 0 1 18 0Z"/></svg>
+          </div>
+          <div class="node">
+            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M3 13.125C3 12.504 3.504 12 4.125 12h2.25c.621 0 1.125.504 1.125 1.125v6.75C7.5 20.496 6.996 21 6.375 21h-2.25A1.125 1.125 0 0 1 3 19.875v-6.75ZM9.75 8.625c0-.621.504-1.125 1.125-1.125h2.25c.621 0 1.125.504 1.125 1.125v11.25c0 .621-.504 1.125-1.125 1.125h-2.25a1.125 1.125 0 0 1-1.125-1.125V8.625ZM16.5 4.125c0-.621.504-1.125 1.125-1.125h2.25C20.496 3 21 3.504 21 4.125v15.75c0 .621-.504 1.125-1.125 1.125h-2.25a1.125 1.125 0 0 1-1.125-1.125V4.125Z"/></svg>
+          </div>
+          <div class="node">
+            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M21.75 6.75v10.5a2.25 2.25 0 0 1-2.25 2.25h-15a2.25 2.25 0 0 1-2.25-2.25V6.75m19.5 0A2.25 2.25 0 0 0 19.5 4.5h-15a2.25 2.25 0 0 0-2.25 2.25m19.5 0v.243a2.25 2.25 0 0 1-1.07 1.916l-7.5 4.615a2.25 2.25 0 0 1-2.36 0L3.32 8.91a2.25 2.25 0 0 1-1.07-1.916V6.75"/></svg>
+          </div>
+
+          <div class="center-badge">
+            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M18 18.72a9.094 9.094 0 0 0 3.741-.479 3 3 0 0 0-4.682-2.72m.94 3.198.001.031c0 .225-.012.447-.037.666A11.944 11.944 0 0 1 12 21c-2.17 0-4.207-.576-5.963-1.584A6.062 6.062 0 0 1 6 18.719m12 0a5.971 5.971 0 0 0-.941-3.197m0 0A5.995 5.995 0 0 0 12 12.75a5.995 5.995 0 0 0-5.058 2.772m0 0a3 3 0 0 0-4.681 2.72 8.986 8.986 0 0 0 3.74.477m.94-3.197a5.971 5.971 0 0 0-.94 3.197M15 6.75a3 3 0 1 1-6 0 3 3 0 0 1 6 0Zm6 3a2.25 2.25 0 1 1-4.5 0 2.25 2.25 0 0 1 4.5 0Zm-13.5 0a2.25 2.25 0 1 1-4.5 0 2.25 2.25 0 0 1 4.5 0Z"/></svg>
+            <span>CRM</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PROBLEM / VERGLEICH -->
+  <section class="problems">
+    <div class="container">
+      <div class="problems-header reveal">
+        <span class="section-label">Das Problem</span>
+        <h2 class="section-title">Kommt dir das bekannt vor?</h2>
+        <p class="section-subtitle">Die meisten KMUs verlieren keine Kunden, weil ihr Angebot schlecht ist — sondern weil das Wissen über die Kunden verstreut ist und Follow-ups untergehen. Der Unterschied:</p>
+      </div>
+      <div class="compare">
+        <div class="compare-col compare-bad reveal">
+          <span class="compare-tag">Ohne System</span>
+          <ul class="compare-list">
+            <li><svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.8" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="m9.75 9.75 4.5 4.5m0-4.5-4.5 4.5M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0Z"/></svg>Kundeninfos verteilt über Excel, Mail-Postfach, Notizzettel und Köpfe — niemand findet was.</li>
+            <li><svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.8" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="m9.75 9.75 4.5 4.5m0-4.5-4.5 4.5M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0Z"/></svg>Follow-up-Termine und Rückrufe werden vergessen — Kunden fühlen sich nicht ernst genommen.</li>
+            <li><svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.8" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="m9.75 9.75 4.5 4.5m0-4.5-4.5 4.5M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0Z"/></svg>Niemand weiß, wann der letzte Kontakt war oder was zuletzt besprochen wurde.</li>
+            <li><svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.8" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="m9.75 9.75 4.5 4.5m0-4.5-4.5 4.5M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0Z"/></svg>Wenn ein Mitarbeiter geht, geht das gesamte Wissen über seine Kunden mit.</li>
+            <li><svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.8" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="m9.75 9.75 4.5 4.5m0-4.5-4.5 4.5M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0Z"/></svg>Keiner sieht, welcher Deal als Nächstes ansteht — verkauft wird aus dem Bauch heraus.</li>
+          </ul>
+        </div>
+        <div class="compare-col compare-good reveal">
+          <span class="compare-tag">Mit CRMsystems</span>
+          <ul class="compare-list">
+            <li><svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.8" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12.75 11.25 15 15 9.75M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0Z"/></svg>Alle Kundendaten zentral — komplette Historie auf einen Klick, von überall abrufbar.</li>
+            <li><svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.8" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12.75 11.25 15 15 9.75M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0Z"/></svg>Automatische Erinnerungen an jedes Follow-up, jeden Rückruf, jede Wiedervorlage.</li>
+            <li><svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.8" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12.75 11.25 15 15 9.75M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0Z"/></svg>Jeder Anruf, jede Mail, jeder Termin wird automatisch dokumentiert — lückenlos.</li>
+            <li><svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.8" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12.75 11.25 15 15 9.75M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0Z"/></svg>Das Wissen bleibt im System — unabhängig davon, wer im Team gerade dran ist.</li>
+            <li><svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.8" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12.75 11.25 15 15 9.75M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0Z"/></svg>Pipeline & Aufgaben im Blick — du weißt jederzeit, was als Nächstes ansteht.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SOLUTION -->
+  <section class="solution">
+    <div class="container">
+      <div class="solution-header reveal">
+        <span class="section-label">Die Lösung</span>
+        <h2 class="section-title">Dein CRM — einmal aufgebaut, arbeitet es für dich mit</h2>
+        <p class="section-subtitle">CRMsystems baut dir eine zentrale Kundenplattform, in der jeder Kontakt, jede Interaktion und jeder Termin zusammenläuft. Kein Zettelchaos, keine zehn Tools — ein System, in dem alles ineinandergreift.</p>
+      </div>
+      <div class="solution-features">
+        <div class="feature-row reveal">
+          <div class="feature-visual">
+            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M15 19.128a9.38 9.38 0 0 0 2.625.372 9.337 9.337 0 0 0 4.121-.952 4.125 4.125 0 0 0-7.533-2.493M15 19.128v-.003c0-1.113-.285-2.16-.786-3.07M15 19.128v.106A12.318 12.318 0 0 1 8.624 21c-2.331 0-4.512-.645-6.374-1.766l-.001-.109a6.375 6.375 0 0 1 11.964-3.07M12 6.375a3.375 3.375 0 1 1-6.75 0 3.375 3.375 0 0 1 6.75 0Zm8.25 2.25a2.625 2.625 0 1 1-5.25 0 2.625 2.625 0 0 1 5.25 0Z"/></svg>
+          </div>
+          <div class="feature-text">
+            <span class="feature-step">01 · ZENTRALE</span>
+            <h3>Die 360°-Kundenakte</h3>
+            <p>Jeder Kunde bekommt ein vollständiges Profil: Kontaktdaten, offene Angebote, Verträge, Notizen, Dokumente und die komplette Historie. Alles an einem Ort, für dein ganzes Team in Sekunden auffindbar — statt Suchen über fünf Systeme.</p>
+          </div>
+        </div>
+        <div class="feature-row reveal">
+          <div class="feature-visual">
+            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M2.25 12.76c0 1.6 1.123 2.994 2.707 3.227 1.087.16 2.185.283 3.293.369V21l4.184-4.183a1.14 1.14 0 0 1 .778-.332 48.294 48.294 0 0 0 5.83-.498c1.585-.233 2.708-1.626 2.708-3.228V6.741c0-1.602-1.123-2.995-2.707-3.228A48.394 48.394 0 0 0 12 3c-2.392 0-4.744.175-7.043.513C3.373 3.746 2.25 5.14 2.25 6.741v6.018Z"/></svg>
+          </div>
+          <div class="feature-text">
+            <span class="feature-step">02 · KONTAKTHISTORIE</span>
+            <h3>Lückenlose Interaktions-Dokumentation</h3>
+            <p>Jeder Anruf, jede E-Mail, jede WhatsApp und jeder Termin wird automatisch dem richtigen Kunden zugeordnet. Du öffnest ein Profil und siehst auf einen Blick, was wann besprochen wurde — ganz egal, wer im Team den Kontakt hatte.</p>
+          </div>
+        </div>
+        <div class="feature-row reveal">
+          <div class="feature-visual">
+            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M14.857 17.082a23.848 23.848 0 0 0 5.454-1.31A8.967 8.967 0 0 1 18 9.75V9A6 6 0 0 0 6 9v.75a8.967 8.967 0 0 1-2.312 6.022c1.733.64 3.56 1.085 5.455 1.31m5.714 0a24.255 24.255 0 0 1-5.714 0m5.714 0a3 3 0 1 1-5.714 0"/></svg>
+          </div>
+          <div class="feature-text">
+            <span class="feature-step">03 · FOLLOW-UPS</span>
+            <h3>Nie wieder eine Wiedervorlage vergessen</h3>
+            <p>Zu jedem Kunden legst du Follow-ups, Rückrufe und Aufgaben an — das CRM erinnert dich automatisch zur richtigen Zeit. Wiederkehrende Aufgaben, fällige Angebote, ablaufende Verträge: alles taucht von selbst auf deiner To-do-Liste auf, bevor es zu spät ist.</p>
+          </div>
+        </div>
+        <div class="feature-row reveal">
+          <div class="feature-visual">
+            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M6.75 3v2.25M17.25 3v2.25M3 18.75V7.5a2.25 2.25 0 0 1 2.25-2.25h13.5A2.25 2.25 0 0 1 21 7.5v11.25m-18 0A2.25 2.25 0 0 0 5.25 21h13.5A2.25 2.25 0 0 0 21 18.75m-18 0v-7.5A2.25 2.25 0 0 1 5.25 9h13.5A2.25 2.25 0 0 1 21 11.25v7.5m-9-6h.008v.008H12v-.008ZM12 15h.008v.008H12V15Zm0 2.25h.008v.008H12v-.008ZM9.75 15h.008v.008H9.75V15Zm0 2.25h.008v.008H9.75v-.008ZM7.5 15h.008v.008H7.5V15Zm0 2.25h.008v.008H7.5v-.008Zm6.75-4.5h.008v.008h-.008v-.008Zm0 2.25h.008v.008h-.008V15Zm0 2.25h.008v.008h-.008v-.008Zm2.25-4.5h.008v.008H16.5v-.008Zm0 2.25h.008v.008H16.5V15Z"/></svg>
+          </div>
+          <div class="feature-text">
+            <span class="feature-step">04 · TERMINE</span>
+            <h3>Terminplanung mit automatischen Erinnerungen</h3>
+            <p>Termine werden direkt am Kundenprofil geplant und mit deinem Kalender synchronisiert. Kunden bekommen automatisch Bestätigungen und Erinnerungen per E-Mail oder SMS — das senkt No-Shows spürbar. Dein Team sieht jederzeit, wer wann welchen Termin hat.</p>
+          </div>
+        </div>
+        <div class="feature-row reveal">
+          <div class="feature-visual">
+            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M3 13.125C3 12.504 3.504 12 4.125 12h2.25c.621 0 1.125.504 1.125 1.125v6.75C7.5 20.496 6.996 21 6.375 21h-2.25A1.125 1.125 0 0 1 3 19.875v-6.75ZM9.75 8.625c0-.621.504-1.125 1.125-1.125h2.25c.621 0 1.125.504 1.125 1.125v11.25c0 .621-.504 1.125-1.125 1.125h-2.25a1.125 1.125 0 0 1-1.125-1.125V8.625ZM16.5 4.125c0-.621.504-1.125 1.125-1.125h2.25C20.496 3 21 3.504 21 4.125v15.75c0 .621-.504 1.125-1.125 1.125h-2.25a1.125 1.125 0 0 1-1.125-1.125V4.125Z"/></svg>
+          </div>
+          <div class="feature-text">
+            <span class="feature-step">05 · PIPELINE</span>
+            <h3>Verkaufschancen & Dashboard</h3>
+            <p>Jede Anfrage und jedes Angebot wandert sichtbar durch deine Pipeline — von „neu“ bis „gewonnen“. Im Dashboard siehst du auf einen Blick: offene Deals, erwarteter Umsatz, fällige Aufgaben und die Auslastung deines Teams. Entscheidungen mit Zahlen statt Bauchgefühl.</p>
+          </div>
+        </div>
+        <div class="feature-row reveal">
+          <div class="feature-visual">
+            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M18 18.72a9.094 9.094 0 0 0 3.741-.479 3 3 0 0 0-4.682-2.72m.94 3.198.001.031c0 .225-.012.447-.037.666A11.944 11.944 0 0 1 12 21c-2.17 0-4.207-.576-5.963-1.584A6.062 6.062 0 0 1 6 18.719m12 0a5.971 5.971 0 0 0-.941-3.197m0 0A5.995 5.995 0 0 0 12 12.75a5.995 5.995 0 0 0-5.058 2.772m0 0a3 3 0 0 0-4.681 2.72 8.986 8.986 0 0 0 3.74.477m.94-3.197a5.971 5.971 0 0 0-.94 3.197M15 6.75a3 3 0 1 1-6 0 3 3 0 0 1 6 0Zm6 3a2.25 2.25 0 1 1-4.5 0 2.25 2.25 0 0 1 4.5 0Zm-13.5 0a2.25 2.25 0 1 1-4.5 0 2.25 2.25 0 0 1 4.5 0Z"/></svg>
+          </div>
+          <div class="feature-text">
+            <span class="feature-step">06 · TEAM</span>
+            <h3>Zusammenarbeit ohne Reibungsverluste</h3>
+            <p>Aufgaben zuweisen, Kunden übergeben, intern Notizen hinterlassen — alles direkt am Kontakt. Wenn jemand krank ist oder kündigt, übernimmt das Team nahtlos, weil der gesamte Kontext im System steht. Jeder sieht genau das, was er sehen darf — sauber über Rechte geregelt.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- STEPS -->
+  <section class="steps">
+    <div class="container">
+      <div class="steps-header reveal">
+        <span class="section-label">Der Ablauf</span>
+        <h2 class="section-title">In 3 Schritten zu deinem CRM</h2>
+      </div>
+      <div class="steps-grid">
+        <div class="step reveal">
+          <div class="step-number">01</div>
+          <h3>Erstgespräch</h3>
+          <p>In einem kostenlosen 30-Minuten-Call schauen wir uns an, wie ihr heute mit Kundendaten arbeitet und wo Infos verloren gehen. Danach bekommst du einen konkreten Plan — ob du mit uns arbeitest oder nicht.</p>
+        </div>
+        <div class="step reveal">
+          <div class="step-number">02</div>
+          <h3>Aufbau & Datenübernahme</h3>
+          <p>Wir richten dein CRM passend zu deinen Prozessen ein, übernehmen deine bestehenden Kontakte aus Excel & Co. und verbinden E-Mail, Kalender und Telefonie — getestet und startklar.</p>
+        </div>
+        <div class="step reveal">
+          <div class="step-number">03</div>
+          <h3>Dein Team arbeitet drin</h3>
+          <p>Nach einer kurzen Einschulung läuft alles im System: Kontakte, Termine, Follow-ups und Pipeline. Kein Lead und kein Kunde fällt mehr durchs Raster — und du behältst den Überblick.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- WER WIR SIND -->
+  <section class="about" id="about">
+    <div class="container">
+      <div class="about-main">
+        <div class="about-visual reveal">
+          <div class="about-photo">
+            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.2" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M15.75 6a3.75 3.75 0 1 1-7.5 0 3.75 3.75 0 0 1 7.5 0ZM4.501 20.118a7.5 7.5 0 0 1 14.998 0A17.933 17.933 0 0 1 12 21.75c-2.676 0-5.216-.584-7.499-1.632Z"/></svg>
+            <span>Foto-Platzhalter</span>
+          </div>
+        </div>
+        <div class="about-content reveal">
+          <span class="section-label">Wer wir sind</span>
+          <h2 class="section-title">Die Menschen hinter CRMsystems</h2>
+          <p class="about-lead">[Platzhalter] Wir haben CRMsystems gegründet, weil wir immer wieder dasselbe gesehen haben: gute Unternehmen mit treuen Kunden, die trotzdem Aufträge verlieren — nicht aus Mangel an Beziehung, sondern weil das Wissen über die Kunden im Kopf einzelner Leute steckt statt im System.</p>
+          <p>[Platzhalter] Hier kommt eure Geschichte hin — wie ihr angefangen habt, was euch antreibt und warum ihr genau wisst, wie man Kundenbeziehungen sauber und planbar managt. Ersetzt diesen Text durch eure echte Story.</p>
+          <div class="about-signature">
+            <strong>[Gründername]</strong>
+            <span>Gründer · CRMsystems</span>
+          </div>
+        </div>
+      </div>
+      <div class="values reveal">
+        <div class="value">
+          <div class="value-icon">
+            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12.75 11.25 15 15 9.75m-3-7.036A11.959 11.959 0 0 1 3.598 6 11.99 11.99 0 0 0 3 9.749c0 5.592 3.824 10.29 9 11.623 5.176-1.332 9-6.03 9-11.622 0-1.31-.21-2.571-.598-3.751h-.152c-3.196 0-6.1-1.249-8.25-3.286Z"/></svg>
+          </div>
+          <h4>DSGVO von Anfang an</h4>
+          <p>Kundendaten sind heikel. Wir richten dein CRM so ein, dass Datenschutz und Rechte sauber geregelt sind — nicht als Nachgedanke.</p>
+        </div>
+        <div class="value">
+          <div class="value-icon">
+            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M2.036 12.322a1.012 1.012 0 0 1 0-.639C3.423 7.51 7.36 4.5 12 4.5c4.638 0 8.573 3.007 9.963 7.178.07.207.07.431 0 .639C20.577 16.49 16.64 19.5 12 19.5c-4.638 0-8.573-3.007-9.963-7.178Z"/><path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 1 1-6 0 3 3 0 0 1 6 0Z"/></svg>
+          </div>
+          <h4>Volle Transparenz</h4>
+          <p>Du siehst jederzeit, was im System passiert: welcher Kunde wann kontaktiert wurde, was offen ist und wo es hakt. Kein Blabla.</p>
+        </div>
+        <div class="value">
+          <div class="value-icon">
+            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M16.5 10.5V6.75a4.5 4.5 0 1 0-9 0v3.75m-.75 11.25h10.5a2.25 2.25 0 0 0 2.25-2.25v-6.75a2.25 2.25 0 0 0-2.25-2.25H6.75a2.25 2.25 0 0 0-2.25 2.25v6.75a2.25 2.25 0 0 0 2.25 2.25Z"/></svg>
+          </div>
+          <h4>Deine Daten gehören dir</h4>
+          <p>CRM, Kontakte und die komplette Historie bleiben deins — jederzeit exportierbar, auch wenn du irgendwann ohne uns weitermachst.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SOCIAL PROOF -->
+  <section class="proof">
+    <div class="container">
+      <div class="proof-header reveal">
+        <span class="section-label">Ergebnisse</span>
+        <h2 class="section-title">Was unsere Kunden erreicht haben</h2>
+      </div>
+      <div class="featured-testimonial reveal">
+        <span class="quote-mark">"</span>
+        <span class="badge">0 vergessene Follow-ups seit Einführung</span>
+        <blockquote>"Platzhalter — echtes Testimonial wird eingefügt. Hier steht das Feedback eines zufriedenen Kunden darüber, wie CRMsystems Ordnung in seine Kundenbeziehungen gebracht hat und welche konkreten Ergebnisse er erreicht hat."</blockquote>
+        <div class="testimonial-author">
+          <strong>[Name] · Geschäftsführer</strong>
+          [Firma]
+        </div>
+      </div>
+      <div class="stats-bar reveal">
+        <div class="stat">
+          <div class="stat-number">100%</div>
+          <div class="stat-label">Kundendaten zentral</div>
+        </div>
+        <div class="stat">
+          <div class="stat-number">&lt; 14 Tage</div>
+          <div class="stat-label">bis dein CRM steht</div>
+        </div>
+        <div class="stat">
+          <div class="stat-number">5 Std.</div>
+          <div class="stat-label">weniger Suche pro Woche</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section class="faq">
+    <div class="container">
+      <div class="faq-header reveal">
+        <span class="section-label">FAQ</span>
+        <h2 class="section-title">Häufige Fragen</h2>
+      </div>
+      <div class="faq-list">
+        <div class="faq-item reveal">
+          <button class="faq-question" aria-expanded="false">
+            <span>Was passiert mit meinen bestehenden Kundendaten?</span>
+            <span class="icon"><svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M12 4.5v15m7.5-7.5h-15"/></svg></span>
+          </button>
+          <div class="faq-answer">
+            <p>Wir übernehmen sie für dich. Egal ob aus Excel, einem alten CRM, Outlook oder verschiedenen Listen — wir bereinigen die Daten, führen Dubletten zusammen und spielen alles sauber strukturiert ins neue System ein. Du startest nicht bei null, sondern mit deinem kompletten Kundenstamm.</p>
+          </div>
+        </div>
+        <div class="faq-item reveal">
+          <button class="faq-question" aria-expanded="false">
+            <span>Ist das Ganze DSGVO-konform?</span>
+            <span class="icon"><svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M12 4.5v15m7.5-7.5h-15"/></svg></span>
+          </button>
+          <div class="faq-answer">
+            <p>Ja. Wir richten das CRM datenschutzkonform ein: Zugriffsrechte pro Mitarbeiter, nachvollziehbare Protokolle, Lösch- und Auskunftsfunktionen und Hosting im europäischen Raum. So erfüllst du deine Pflichten beim Umgang mit Kundendaten, ohne dich selbst durch die DSGVO kämpfen zu müssen.</p>
+          </div>
+        </div>
+        <div class="faq-item reveal">
+          <button class="faq-question" aria-expanded="false">
+            <span>Lässt sich das CRM mit meinen bestehenden Tools verbinden?</span>
+            <span class="icon"><svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M12 4.5v15m7.5-7.5h-15"/></svg></span>
+          </button>
+          <div class="faq-answer">
+            <p>In der Regel ja. Wir verbinden E-Mail, Kalender, Telefonie und gängige Tools wie WhatsApp Business, deine Buchhaltung oder dein Website-Formular, damit alle Kundeninteraktionen automatisch im CRM landen. Im Erstgespräch klären wir, welche deiner Systeme angebunden werden.</p>
+          </div>
+        </div>
+        <div class="faq-item reveal">
+          <button class="faq-question" aria-expanded="false">
+            <span>Muss sich mein Team groß umstellen?</span>
+            <span class="icon"><svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M12 4.5v15m7.5-7.5h-15"/></svg></span>
+          </button>
+          <div class="faq-answer">
+            <p>Wir bauen das CRM entlang eurer bestehenden Abläufe, nicht umgekehrt. Dein Team bekommt eine kurze, praxisnahe Einschulung und eine Oberfläche, die sich von selbst erklärt. Erfahrungsgemäß arbeiten die meisten schon nach wenigen Tagen routiniert damit — weil es ihnen Arbeit abnimmt statt welche zu machen.</p>
+          </div>
+        </div>
+        <div class="faq-item reveal">
+          <button class="faq-question" aria-expanded="false">
+            <span>Was kostet das?</span>
+            <span class="icon"><svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M12 4.5v15m7.5-7.5h-15"/></svg></span>
+          </button>
+          <div class="faq-answer">
+            <p>Das hängt von deiner Situation ab — Teamgröße, Datenmenge, gewünschte Integrationen. Im Erstgespräch analysieren wir, was bei dir Sinn macht, und du bekommst ein transparentes Angebot. Kein Kleingedrucktes, keine versteckten Kosten.</p>
+          </div>
+        </div>
+        <div class="faq-item reveal">
+          <button class="faq-question" aria-expanded="false">
+            <span>Was passiert, wenn ich kündige?</span>
+            <span class="icon"><svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M12 4.5v15m7.5-7.5h-15"/></svg></span>
+          </button>
+          <div class="faq-answer">
+            <p>Deine Daten gehören dir — vollständig und jederzeit exportierbar. Wenn du aufhörst, nimmst du deinen gesamten Kundenstamm samt Historie mit. Wir halten dich über Ergebnisse, nicht über Abhängigkeit von deinen eigenen Daten.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FINAL CTA -->
+  <section class="final-cta" id="booking">
+    <div class="container">
+      <div class="reveal">
+        <span class="section-label">Nächster Schritt</span>
+        <h2 class="section-title">Bereit für Ordnung in deinen Kundenbeziehungen?</h2>
+        <p class="section-subtitle">In 30 Minuten schauen wir uns an, wie ihr heute mit Kundendaten arbeitet und wie dein CRM aussehen kann. Kostenlos, unverbindlich, ohne Verkaufsdruck.</p>
+        <a href="#booking" class="btn-primary">
+          Jetzt Erstberatung buchen
+          <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5 21 12m0 0-7.5 7.5M21 12H3"/></svg>
+        </a>
+        <p class="contact-alt">Oder schreib uns direkt: <a href="mailto:info@crmsystems.at">info@crmsystems.at</a> · <a href="tel:+43123456789">+43 123 456 789</a></p>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="container">
+      <a href="#" class="logo">CRM<span>systems</span></a>
+      <div class="footer-links">
+        <a href="#">Impressum</a>
+        <a href="#">Datenschutz</a>
+        <a href="#">AGB</a>
+      </div>
+      <div class="footer-social">
+        <a href="#" aria-label="LinkedIn">
+          <svg xmlns="http://www.w3.org/2000/svg" fill="currentColor" viewBox="0 0 24 24"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 0 1-2.063-2.065 2.064 2.064 0 1 1 2.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>
+        </a>
+        <a href="#" aria-label="Instagram">
+          <svg xmlns="http://www.w3.org/2000/svg" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zM12 0C8.741 0 8.333.014 7.053.072 2.695.272.273 2.69.073 7.052.014 8.333 0 8.741 0 12c0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98C8.333 23.986 8.741 24 12 24c3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98C15.668.014 15.259 0 12 0zm0 5.838a6.162 6.162 0 1 0 0 12.324 6.162 6.162 0 0 0 0-12.324zM12 16a4 4 0 1 1 0-8 4 4 0 0 1 0 8zm6.406-11.845a1.44 1.44 0 1 0 0 2.881 1.44 1.44 0 0 0 0-2.881z"/></svg>
+        </a>
+      </div>
+      <p class="footer-copy">&copy; 2026 CRMsystems. Alle Rechte vorbehalten.</p>
+    </div>
+  </footer>
+
+  <!-- COOKIE BANNER -->
+  <div class="cookie-banner" id="cookieBanner">
+    <div class="container">
+      <p>Wir verwenden Cookies, um die Nutzererfahrung zu verbessern. Weitere Informationen findest du in unserer <a href="#" style="color:var(--accent);text-decoration:underline;">Datenschutzerklärung</a>.</p>
+      <div class="cookie-actions">
+        <button class="cookie-btn cookie-decline" onclick="closeCookieBanner()">Ablehnen</button>
+        <button class="cookie-btn cookie-accept" onclick="closeCookieBanner()">Akzeptieren</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Tracking Pixel Placeholders -->
+  <!-- Meta Pixel: <noscript><img height="1" width="1" style="display:none" src="..." /></noscript> -->
+  <!-- Google Analytics: gtag script placeholder -->
+
+  <script>
+    // Nav scroll effect
+    const nav = document.getElementById('nav');
+    window.addEventListener('scroll', () => {
+      nav.classList.toggle('scrolled', window.scrollY > 40);
+    });
+
+    // FAQ Accordion
+    document.querySelectorAll('.faq-question').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const item = btn.parentElement;
+        const isOpen = item.classList.contains('open');
+        document.querySelectorAll('.faq-item.open').forEach(el => el.classList.remove('open'));
+        if (!isOpen) item.classList.add('open');
+        btn.setAttribute('aria-expanded', !isOpen);
+      });
+    });
+
+    // Scroll reveal
+    const reveals = document.querySelectorAll('.reveal');
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.15, rootMargin: '0px 0px -40px 0px' });
+    reveals.forEach(el => observer.observe(el));
+
+    // Cookie banner
+    if (!localStorage.getItem('cookies_set')) {
+      setTimeout(() => document.getElementById('cookieBanner').classList.add('show'), 2000);
+    }
+    function closeCookieBanner() {
+      document.getElementById('cookieBanner').classList.remove('show');
+      localStorage.setItem('cookies_set', 'true');
+    }
+  </script>
+
+</body>
+</html>
