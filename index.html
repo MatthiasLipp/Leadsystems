@@ -3,9 +3,9 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="title" content="CRMsystems — Jeder Kontakt, jeder Termin, jede Info an einem Ort">
-  <meta name="description" content="CRMsystems baut dir ein CRM, das alle Kundendaten zentralisiert, jede Interaktion dokumentiert und kein Follow-up mehr vergessen lässt. Für KMUs im DACH-Raum.">
-  <title>CRMsystems — Jeder Kontakt, jeder Termin, jede Info an einem Ort</title>
+  <meta name="title" content="client orbit systems — Alle Kundendaten in einer stabilen Umlaufbahn">
+  <meta name="description" content="client orbit systems baut dir ein System, in dem jeder Kontakt, jeder Termin und jede Info um deine Kunden kreist — automatisch dokumentiert, nichts verlässt seine Umlaufbahn. Für KMUs im DACH-Raum.">
+  <title>client orbit systems — Alle Kundendaten in einer stabilen Umlaufbahn</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -13,23 +13,25 @@
     *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
 
     :root {
-      --primary: #F8F1DD;
-      --primary-light: #ECE4D1;
-      --white: #22302C;
-      --accent: #247C9D;
-      --accent-hover: #1B657F;
-      --on-accent: #FFF9EA;
-      --cyan: #C98438;
-      --support: #E6EFE9;
-      --success: #3D8764;
-      --warning: #B8792B;
-      --text-muted: #6F756B;
-      --text-secondary: #4D5C57;
-      --border: rgba(53, 48, 37, 0.14);
-      --glass: rgba(255, 255, 255, 0.34);
-      --glass-border: rgba(53, 48, 37, 0.16);
-      --radius: 16px;
-      --radius-sm: 10px;
+      --primary: #F7F4EC;
+      --primary-light: #EEE7D8;
+      --white: #15332B;
+      --accent: #E8833A;
+      --accent-hover: #CF6E27;
+      --on-accent: #FFFFFF;
+      --cyan: #9A4516;
+      --support: #F3E6D5;
+      --success: #C2641C;
+      --warning: #A06F37;
+      --text-muted: #6F7568;
+      --text-secondary: #3F5B51;
+      --border: rgba(21, 51, 43, 0.13);
+      --glass: rgba(255, 255, 255, 0.72);
+      --glass-border: rgba(21, 51, 43, 0.13);
+      --surface: #FFFFFF;
+      --surface-alt: #F0E8D8;
+      --radius: 14px;
+      --radius-sm: 8px;
     }
 
     html { scroll-behavior: smooth; }
@@ -38,7 +40,7 @@
       font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
       background: var(--primary);
       color: var(--white);
-      font-size: 17px;
+      font-size: 16px;
       line-height: 1.65;
       -webkit-font-smoothing: antialiased;
       overflow-x: hidden;
@@ -47,7 +49,7 @@
     .container {
       max-width: 1200px;
       margin: 0 auto;
-      padding: 0 24px;
+      padding: 0 28px;
     }
 
     /* ── NAV ── */
@@ -57,15 +59,15 @@
       left: 0;
       right: 0;
       z-index: 100;
-      padding: 18px 0;
+      padding: 22px 0;
       transition: background 0.3s, box-shadow 0.3s, padding 0.3s;
     }
     nav.scrolled {
-      background: rgba(248, 241, 221, 0.92);
+      background: rgba(247, 244, 236, 0.9);
       backdrop-filter: blur(16px);
       -webkit-backdrop-filter: blur(16px);
       box-shadow: 0 1px 0 var(--border);
-      padding: 12px 0;
+      padding: 14px 0;
     }
     nav .container {
       display: flex;
@@ -80,15 +82,30 @@
       text-decoration: none;
     }
     .logo span { color: var(--accent); }
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 26px;
+      margin-left: auto;
+      margin-right: 24px;
+    }
+    .nav-links a {
+      color: var(--text-secondary);
+      font-size: 14px;
+      font-weight: 600;
+      text-decoration: none;
+      transition: color 0.2s;
+    }
+    .nav-links a:hover { color: var(--white); }
     .nav-cta {
       display: inline-flex;
       align-items: center;
       gap: 8px;
-      padding: 10px 22px;
+      padding: 11px 20px;
       background: var(--accent);
       color: var(--on-accent);
       border: none;
-      border-radius: 50px;
+      border-radius: 999px;
       font-size: 14px;
       font-weight: 600;
       text-decoration: none;
@@ -106,41 +123,41 @@
       background: var(--accent);
       color: var(--on-accent);
       border: none;
-      border-radius: 50px;
-      font-size: 17px;
+      border-radius: 999px;
+      font-size: 16px;
       font-weight: 700;
       text-decoration: none;
       cursor: pointer;
       transition: all 0.25s;
-      box-shadow: 0 0 0 0 rgba(36, 124, 157, 0.28);
+      box-shadow: 0 14px 30px rgba(232, 131, 58, 0.22);
     }
     .btn-primary:hover {
       background: var(--accent-hover);
       transform: translateY(-2px);
-      box-shadow: 0 8px 30px rgba(36, 124, 157, 0.28);
+      box-shadow: 0 18px 36px rgba(232, 131, 58, 0.26);
     }
     .btn-primary svg { width: 18px; height: 18px; }
 
     /* ── SECTION SHARED ── */
-    section { padding: 100px 0; }
+    section { padding: 112px 0; }
     .section-label {
       display: inline-block;
-      font-size: 13px;
-      font-weight: 600;
-      letter-spacing: 1.5px;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 1.2px;
       text-transform: uppercase;
-      color: var(--accent);
+      color: var(--success);
       margin-bottom: 16px;
     }
     .section-title {
-      font-size: clamp(30px, 4.5vw, 48px);
-      font-weight: 800;
+      font-size: clamp(30px, 4.4vw, 52px);
+      font-weight: 750;
       line-height: 1.15;
-      letter-spacing: -0.5px;
+      letter-spacing: -0.8px;
       margin-bottom: 20px;
     }
     .section-subtitle {
-      font-size: 18px;
+      font-size: 17px;
       color: var(--text-secondary);
       max-width: 640px;
       line-height: 1.7;
@@ -151,49 +168,112 @@
       min-height: 100vh;
       display: flex;
       align-items: center;
-      padding-top: 80px;
+      padding-top: 92px;
+      padding-bottom: 40px;
       position: relative;
       overflow: hidden;
     }
     .hero::before {
       content: '';
+      display: block;
       position: absolute;
-      top: -40%;
-      right: -20%;
-      width: 800px;
-      height: 800px;
-      background: radial-gradient(circle, rgba(36, 124, 157, 0.14) 0%, transparent 70%);
+      inset: 0;
+      background-image:
+        linear-gradient(var(--border) 1px, transparent 1px),
+        linear-gradient(90deg, var(--border) 1px, transparent 1px);
+      background-size: 56px 56px;
+      -webkit-mask-image: radial-gradient(115% 90% at 100% 0%, #000 0%, transparent 58%);
+      mask-image: radial-gradient(115% 90% at 100% 0%, #000 0%, transparent 58%);
       pointer-events: none;
+      z-index: 0;
     }
     .hero .container {
+      position: relative;
+      z-index: 2;
       display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 60px;
+      grid-template-columns: minmax(0, 1.05fr) minmax(340px, 0.95fr);
+      gap: 56px;
       align-items: center;
     }
-    .hero-content { position: relative; z-index: 2; }
+    .hero-content {
+      position: relative;
+      z-index: 2;
+    }
+
+    /* Status-Pill */
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 9px 18px 9px 16px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--text-secondary);
+      box-shadow: 0 4px 16px rgba(21, 51, 43, 0.05);
+      margin-bottom: 22px;
+    }
+    .hero-badge-dot {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      background: var(--accent);
+      box-shadow: 0 0 0 0 rgba(232, 131, 58, 0.5);
+      animation: pulse-dot 2.2s ease-out infinite;
+    }
+    @keyframes pulse-dot {
+      0% { box-shadow: 0 0 0 0 rgba(232, 131, 58, 0.5); }
+      70% { box-shadow: 0 0 0 7px rgba(232, 131, 58, 0); }
+      100% { box-shadow: 0 0 0 0 rgba(232, 131, 58, 0); }
+    }
+
+    /* Hero CTAs */
+    .hero-actions {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+    .btn-text {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 18px 12px;
+      color: var(--white);
+      font-size: 16px;
+      font-weight: 700;
+      text-decoration: none;
+      transition: color 0.2s, gap 0.2s;
+    }
+    .btn-text svg { width: 18px; height: 18px; }
+    .btn-text:hover { color: var(--accent); gap: 12px; }
     .hero h1 {
-      font-size: clamp(34px, 5vw, 56px);
+      font-size: clamp(32px, 4vw, 54px);
       font-weight: 800;
-      line-height: 1.1;
-      letter-spacing: -1px;
-      margin-bottom: 24px;
+      line-height: 1.12;
+      letter-spacing: -1.4px;
+      margin-bottom: 22px;
+      max-width: 640px;
     }
     .hero h1 .highlight {
-      background: linear-gradient(135deg, var(--accent), var(--cyan));
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
-      background-clip: text;
+      -webkit-box-decoration-break: clone;
+      box-decoration-break: clone;
+      background: rgba(232, 131, 58, 0.28);
+      color: inherit;
+      padding: 0.04em 0.12em;
+      border-radius: 3px;
     }
     .hero-sub {
-      font-size: 18px;
+      font-size: 17px;
       color: var(--text-secondary);
-      line-height: 1.7;
-      margin-bottom: 36px;
-      max-width: 540px;
+      line-height: 1.65;
+      margin-bottom: 30px;
+      max-width: 560px;
     }
     .hero-trust {
-      margin-top: 28px;
+      margin-top: 24px;
       display: flex;
       align-items: center;
       gap: 16px;
@@ -209,11 +289,11 @@
     }
     .trust-badge {
       padding: 6px 14px;
-      background: var(--glass);
+      background: rgba(255,255,255,0.62);
       border: 1px solid var(--glass-border);
       border-radius: 50px;
       font-size: 13px;
-      color: var(--text-muted);
+      color: var(--text-secondary);
     }
 
     /* Hero Visual */
@@ -225,65 +305,127 @@
     }
     .hero-graphic {
       width: 100%;
-      max-width: 520px;
+      max-width: 600px;
       aspect-ratio: 1;
       position: relative;
+      background: none;
+      border: none;
+      box-shadow: none;
+      overflow: visible;
     }
     .hero-graphic .ring {
       position: absolute;
-      border: 1px solid var(--glass-border);
+      border: 3px dashed rgba(21, 51, 43, 0.16);
       border-radius: 50%;
-      animation: spin 40s linear infinite;
+      animation: ring-spin 70s linear infinite;
     }
-    .hero-graphic .ring-1 { inset: 0; }
-    .hero-graphic .ring-2 { inset: 15%; animation-direction: reverse; animation-duration: 30s; }
-    .hero-graphic .ring-3 { inset: 30%; animation-duration: 20s; }
-    @keyframes spin { to { transform: rotate(360deg); } }
+    .hero-graphic .ring-1 { inset: 8%; }
+    .hero-graphic .ring-2 { inset: 25%; animation-direction: reverse; animation-duration: 90s; }
+    .hero-graphic .ring-3 { inset: 32%; animation-duration: 55s; }
+    @keyframes ring-spin {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+    @keyframes orbit {
+      from { transform: rotate(var(--start)) translateX(var(--orbit)); }
+      to { transform: rotate(calc(var(--start) + 360deg)) translateX(var(--orbit)); }
+    }
 
     .hero-graphic .node {
       position: absolute;
-      width: 56px;
-      height: 56px;
-      background: var(--glass);
+      top: calc(50% - 38px);
+      left: calc(50% - 38px);
+      width: 76px;
+      height: 76px;
+      background: #FFFFFF;
       border: 1px solid var(--glass-border);
-      border-radius: 14px;
+      border-radius: 16px;
       display: flex;
       align-items: center;
       justify-content: center;
-      backdrop-filter: blur(8px);
+      box-shadow: 0 10px 26px rgba(21, 51, 43, 0.1);
       z-index: 2;
+      animation: orbit var(--duration) linear infinite, node-glow 4s ease-in-out infinite;
     }
-    .hero-graphic .node svg { width: 24px; height: 24px; color: var(--accent); }
-    .hero-graphic .node:nth-child(4) { top: 5%; left: 50%; transform: translateX(-50%); }
-    .hero-graphic .node:nth-child(5) { top: 50%; right: 2%; transform: translateY(-50%); }
-    .hero-graphic .node:nth-child(6) { bottom: 5%; left: 50%; transform: translateX(-50%); }
-    .hero-graphic .node:nth-child(7) { top: 50%; left: 2%; transform: translateY(-50%); }
-    .hero-graphic .node:nth-child(8) { top: 18%; right: 12%; }
-    .hero-graphic .node:nth-child(9) { bottom: 18%; left: 12%; }
+    @keyframes node-glow {
+      0%, 100% { box-shadow: 0 10px 26px rgba(21, 51, 43, 0.10); }
+      50% { box-shadow: 0 16px 38px rgba(232, 131, 58, 0.30); }
+    }
+    .hero-graphic .node svg {
+      width: 34px;
+      height: 34px;
+      color: var(--success);
+      animation: node-bob 3.6s ease-in-out infinite;
+    }
+    @keyframes node-bob {
+      0%, 100% { transform: translateY(0) rotate(0deg) scale(1); }
+      50% { transform: translateY(-5px) rotate(3deg) scale(1.07); }
+    }
+    /* Äußere Bahn — 3 Symbole, gleichmäßig 120° versetzt, synchron */
+    .hero-graphic .node:nth-child(4) { --start: -90deg; --orbit: 250px; --duration: 115s; }
+    .hero-graphic .node:nth-child(5) { --start: 30deg;  --orbit: 250px; --duration: 115s; }
+    .hero-graphic .node:nth-child(6) { --start: 150deg; --orbit: 250px; --duration: 115s; }
+    /* Innere Bahn — 2 Symbole, 180° versetzt, synchron (gegenläufig) */
+    .hero-graphic .node:nth-child(7) { --start: 0deg;   --orbit: 150px; --duration: 95s; animation-direction: reverse; }
+    .hero-graphic .node:nth-child(8) { --start: 180deg; --orbit: 150px; --duration: 95s; animation-direction: reverse; }
+    .hero-graphic .node:nth-child(4) svg { animation-delay: -0.4s; animation-duration: 4.1s; }
+    .hero-graphic .node:nth-child(5) svg { animation-delay: -1.6s; animation-duration: 3.2s; }
+    .hero-graphic .node:nth-child(6) svg { animation-delay: -2.4s; animation-duration: 4.6s; }
+    .hero-graphic .node:nth-child(7) svg { animation-delay: -0.9s; animation-duration: 3.8s; }
+    .hero-graphic .node:nth-child(8) svg { animation-delay: -3.1s; animation-duration: 3.4s; }
+    .hero-graphic .node:nth-child(5) { animation-delay: 0s, -1.2s; }
+    .hero-graphic .node:nth-child(6) { animation-delay: 0s, -0.6s; }
+    .hero-graphic .node:nth-child(7) { animation-delay: 0s, -2.1s; }
+    .hero-graphic .node:nth-child(8) { animation-delay: 0s, -1.7s; }
 
     .hero-graphic .center-badge {
       position: absolute;
       top: 50%;
       left: 50%;
       transform: translate(-50%, -50%);
-      width: 120px;
-      height: 120px;
-      background: linear-gradient(135deg, var(--accent), var(--cyan));
+      width: 150px;
+      height: 150px;
+      background: var(--cyan);
       border-radius: 28px;
       display: flex;
       flex-direction: column;
       align-items: center;
       justify-content: center;
       z-index: 3;
-      box-shadow: 0 0 60px rgba(36, 124, 157, 0.24);
+      box-shadow: 0 18px 44px rgba(154, 69, 22, 0.25);
+      animation: badge-glow 3.4s ease-in-out infinite;
     }
-    .center-badge svg { width: 36px; height: 36px; color: var(--on-accent); margin-bottom: 4px; }
+    @keyframes badge-glow {
+      0%, 100% { box-shadow: 0 18px 44px rgba(154, 69, 22, 0.22); }
+      50% { box-shadow: 0 22px 64px rgba(232, 131, 58, 0.45); }
+    }
+    .center-badge svg {
+      width: 46px;
+      height: 46px;
+      color: var(--on-accent);
+      margin-bottom: 6px;
+      animation: badge-breathe 3.4s ease-in-out infinite;
+    }
+    @keyframes badge-breathe {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.09); }
+    }
     .center-badge span { font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 1px; color: var(--on-accent); }
 
     /* ── PROBLEM / VERGLEICH ── */
-    .problems { background: var(--primary-light); }
+    .problems { background: var(--surface); border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); }
     .problems-header { text-align: center; max-width: 720px; margin: 0 auto; }
     .problems-header .section-subtitle { margin: 0 auto; }
+    .problems .section-label {
+      color: var(--success);
+      font-weight: 600;
+    }
+    .problems .section-title {
+      color: var(--white);
+      font-weight: 700;
+      letter-spacing: -0.2px;
+    }
+    .problems .section-subtitle { color: var(--text-secondary); }
     .compare {
       display: grid;
       grid-template-columns: 1fr 1fr;
@@ -292,48 +434,54 @@
     }
     .compare-col {
       border-radius: var(--radius);
-      border: 1px solid var(--glass-border);
-      padding: 32px 28px;
+      border: 1px solid var(--border);
+      padding: 34px 30px;
+      background: #F9F7F1;
     }
-    .compare-bad { background: rgba(184, 121, 43, 0.08); border-color: rgba(184, 121, 43, 0.24); }
-    .compare-good { background: rgba(61, 135, 100, 0.09); border-color: rgba(61, 135, 100, 0.28); }
+    .compare-bad { border-top: 4px solid rgba(160, 111, 55, 0.38); }
+    .compare-good { border-top: 4px solid rgba(232, 131, 58, 0.62); }
     .compare-tag {
       display: inline-block;
-      font-size: 13px;
-      font-weight: 700;
-      letter-spacing: 0.5px;
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 0.7px;
       text-transform: uppercase;
-      padding: 6px 14px;
+      padding: 5px 12px;
       border-radius: 50px;
       margin-bottom: 24px;
     }
-    .compare-bad .compare-tag { background: rgba(184, 121, 43, 0.14); color: var(--warning); }
-    .compare-good .compare-tag { background: rgba(61, 135, 100, 0.14); color: var(--success); }
-    .compare-list { list-style: none; display: flex; flex-direction: column; gap: 18px; }
+    .compare-bad .compare-tag {
+      background: rgba(110, 92, 55, 0.1);
+      color: var(--warning);
+    }
+    .compare-good .compare-tag {
+      background: rgba(232, 131, 58, 0.1);
+      color: var(--success);
+    }
+    .compare-list { list-style: none; display: flex; flex-direction: column; gap: 16px; }
     .compare-list li {
       display: flex;
       gap: 12px;
       align-items: flex-start;
-      font-size: 15px;
-      line-height: 1.55;
+      font-size: 14.5px;
+      font-weight: 400;
+      line-height: 1.62;
       color: var(--text-secondary);
     }
-    .compare-list svg { width: 20px; height: 20px; flex-shrink: 0; margin-top: 1px; }
+    .compare-list svg {
+      width: 18px;
+      height: 18px;
+      flex-shrink: 0;
+      margin-top: 3px;
+      opacity: 0.78;
+      stroke-width: 1.55;
+    }
     .compare-bad .compare-list svg { color: var(--warning); }
     .compare-good .compare-list svg { color: var(--success); }
 
     /* ── SOLUTION ── */
     .solution { position: relative; }
-    .solution::before {
-      content: '';
-      position: absolute;
-      top: 20%;
-      left: -10%;
-      width: 500px;
-      height: 500px;
-      background: radial-gradient(circle, rgba(201, 132, 56, 0.13) 0%, transparent 70%);
-      pointer-events: none;
-    }
+    .solution::before { display: none; }
     .solution-header {
       text-align: center;
       margin-bottom: 60px;
@@ -342,7 +490,7 @@
     .solution-features {
       display: flex;
       flex-direction: column;
-      gap: 72px;
+      gap: 56px;
       margin-top: 64px;
     }
     .feature-row {
@@ -350,13 +498,17 @@
       grid-template-columns: 1fr 1fr;
       gap: 56px;
       align-items: center;
+      padding: 36px;
+      background: rgba(255,255,255,0.56);
+      border: 1px solid var(--border);
+      border-radius: 24px;
     }
     .feature-row:nth-child(even) .feature-visual { order: 2; }
     .feature-visual {
       aspect-ratio: 16 / 11;
       border-radius: var(--radius);
-      background: linear-gradient(135deg, rgba(36, 124, 157, 0.13), rgba(201, 132, 56, 0.11));
-      border: 1px solid var(--glass-border);
+      background: #EDF1E4;
+      border: 1px solid var(--border);
       display: flex;
       align-items: center;
       justify-content: center;
@@ -368,15 +520,15 @@
       position: absolute;
       width: 260px;
       height: 260px;
-      background: radial-gradient(circle, rgba(36, 124, 157, 0.2) 0%, transparent 70%);
+      background: radial-gradient(circle, rgba(232, 131, 58, 0.22) 0%, transparent 70%);
     }
-    .feature-visual svg { width: 76px; height: 76px; color: var(--accent); position: relative; z-index: 1; }
+    .feature-visual svg { width: 76px; height: 76px; color: var(--cyan); position: relative; z-index: 1; }
     .feature-step {
       display: inline-block;
       font-size: 13px;
       font-weight: 700;
       letter-spacing: 1.5px;
-      color: var(--accent);
+      color: var(--success);
       margin-bottom: 10px;
     }
     .feature-text h3 {
@@ -390,11 +542,41 @@
       color: var(--text-muted);
       line-height: 1.75;
     }
+    .feature-list {
+      list-style: none;
+      margin-top: 18px;
+      display: grid;
+      gap: 10px;
+    }
+    .feature-list li {
+      position: relative;
+      padding-left: 26px;
+      font-size: 15px;
+      font-weight: 500;
+      color: var(--text-secondary);
+      line-height: 1.5;
+    }
+    .feature-list li::before {
+      content: '';
+      position: absolute;
+      left: 3px;
+      top: 7px;
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--accent);
+      box-shadow: 0 0 0 3px rgba(232, 131, 58, 0.18);
+    }
 
     /* ── STEPS ── */
-    .steps { background: var(--support); color: var(--white); }
-    .steps .section-label { color: var(--accent); }
-    .steps .section-subtitle { color: #4D5C57; }
+    .steps {
+      background: var(--support);
+      color: var(--white);
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+    }
+    .steps .section-label { color: var(--success); }
+    .steps .section-subtitle { color: var(--text-secondary); }
     .steps-header { text-align: center; margin-bottom: 64px; }
     .steps-grid {
       display: grid;
@@ -409,29 +591,30 @@
       left: 16%;
       right: 16%;
       height: 2px;
-      background: linear-gradient(90deg, var(--accent), var(--cyan));
-      opacity: 0.3;
+      background: linear-gradient(90deg, rgba(21, 51, 43, 0.1), rgba(21, 51, 43, 0.24), rgba(21, 51, 43, 0.1));
+      opacity: 1;
     }
     .step {
       text-align: center;
       position: relative;
+      padding: 0 18px;
     }
     .step-number {
       width: 88px;
       height: 88px;
       margin: 0 auto 24px;
-      background: var(--primary);
-      border: 2px solid var(--accent);
+      background: #FFFFFF;
+      border: 1px solid rgba(21, 51, 43, 0.16);
       border-radius: 50%;
       display: flex;
       align-items: center;
       justify-content: center;
       font-size: 32px;
       font-weight: 800;
-      color: var(--accent);
+      color: var(--success);
       position: relative;
       z-index: 2;
-      box-shadow: 0 4px 20px rgba(36, 124, 157, 0.14);
+      box-shadow: 0 10px 26px rgba(21, 51, 43, 0.08);
     }
     .step h3 {
       font-size: 22px;
@@ -440,7 +623,7 @@
     }
     .step p {
       font-size: 15px;
-      color: #5F6D66;
+      color: var(--text-secondary);
       line-height: 1.7;
       max-width: 320px;
       margin: 0 auto;
@@ -452,9 +635,9 @@
     .featured-testimonial {
       max-width: 840px;
       margin: 0 auto 64px;
-      background: var(--glass);
-      border: 1px solid var(--glass-border);
-      border-radius: var(--radius);
+      background: #FFFFFF;
+      border: 1px solid var(--border);
+      border-radius: 24px;
       padding: 56px 56px 48px;
       position: relative;
       text-align: center;
@@ -463,7 +646,7 @@
     .featured-testimonial .quote-mark {
       font-size: 140px;
       font-weight: 800;
-      color: rgba(36, 124, 157, 0.12);
+      color: rgba(232, 131, 58, 0.16);
       line-height: 1;
       position: absolute;
       top: 8px;
@@ -473,8 +656,8 @@
     .featured-testimonial .badge {
       display: inline-block;
       padding: 7px 16px;
-      background: rgba(61, 135, 100, 0.12);
-      border: 1px solid rgba(61, 135, 100, 0.26);
+      background: rgba(232, 131, 58, 0.12);
+      border: 1px solid rgba(232, 131, 58, 0.22);
       border-radius: 50px;
       font-size: 13px;
       font-weight: 700;
@@ -514,25 +697,167 @@
     .stat-number {
       font-size: 36px;
       font-weight: 800;
-      background: linear-gradient(135deg, var(--accent), var(--cyan));
+      background: linear-gradient(135deg, var(--success), var(--cyan));
       -webkit-background-clip: text;
       -webkit-text-fill-color: transparent;
       background-clip: text;
     }
     .stat-label { font-size: 14px; color: var(--text-muted); margin-top: 4px; }
 
+    /* ── METRICS / DATEN ── */
+    .proof-header { text-align: center; margin-bottom: 52px; }
+    .proof-header .section-subtitle { margin: 0 auto; }
+    .metrics-note {
+      display: inline-block;
+      margin-top: 14px;
+      font-style: normal;
+      font-size: 12.5px;
+      font-weight: 600;
+      letter-spacing: 0.3px;
+      color: var(--text-muted);
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      padding: 5px 14px;
+      border-radius: 999px;
+    }
+    .metrics-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+      margin-bottom: 28px;
+    }
+    .metric-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 32px 24px;
+      text-align: center;
+    }
+    .metric-value {
+      font-size: clamp(34px, 4vw, 48px);
+      font-weight: 800;
+      letter-spacing: -1.4px;
+      line-height: 1.05;
+      background: linear-gradient(135deg, var(--accent), var(--cyan));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+    .metric-label {
+      font-size: 14px;
+      color: var(--text-secondary);
+      margin-top: 10px;
+      line-height: 1.5;
+    }
+
+    .dashboard {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 24px;
+      padding: 28px 32px 32px;
+      box-shadow: 0 26px 60px rgba(21, 51, 43, 0.08);
+    }
+    .dash-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding-bottom: 22px;
+      border-bottom: 1px solid var(--border);
+      margin-bottom: 26px;
+    }
+    .dash-title { font-size: 17px; font-weight: 700; display: block; }
+    .dash-sub { font-size: 13px; color: var(--text-muted); }
+    .dash-live {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--success);
+    }
+    .dash-live-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--accent);
+      box-shadow: 0 0 0 0 rgba(232, 131, 58, 0.5);
+      animation: pulse-dot 2.2s ease-out infinite;
+    }
+    .dash-body {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 48px;
+      align-items: center;
+    }
+    .dash-bars { display: grid; gap: 22px; min-width: 0; }
+    .dash-bar-top {
+      display: flex;
+      justify-content: space-between;
+      font-size: 14px;
+      margin-bottom: 9px;
+      color: var(--text-secondary);
+    }
+    .dash-bar-val { font-weight: 700; color: var(--white); }
+    .bar-track {
+      height: 10px;
+      background: rgba(21, 51, 43, 0.08);
+      border-radius: 999px;
+      overflow: hidden;
+    }
+    .bar-fill {
+      height: 100%;
+      width: 0;
+      border-radius: 999px;
+      background: linear-gradient(90deg, var(--accent), var(--cyan));
+      transition: width 1.4s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .dashboard.visible .bar-fill { width: var(--w); }
+    .dash-ring {
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+    .dash-ring svg { width: 168px; height: 168px; transform: rotate(-90deg); }
+    .dash-ring circle { fill: none; stroke-width: 12; }
+    .dash-ring .ring-bg { stroke: rgba(21, 51, 43, 0.10); }
+    .dash-ring .ring-fg {
+      stroke: var(--accent);
+      stroke-linecap: round;
+      stroke-dasharray: 327;
+      stroke-dashoffset: 327;
+      transition: stroke-dashoffset 1.6s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .dashboard.visible .dash-ring .ring-fg { stroke-dashoffset: 26; }
+    .ring-center { position: absolute; text-align: center; }
+    .ring-center strong {
+      display: block;
+      font-size: 32px;
+      font-weight: 800;
+      letter-spacing: -1px;
+      color: var(--white);
+    }
+    .ring-center span { font-size: 12px; color: var(--text-muted); }
+
     /* ── WER WIR SIND ── */
     .about-main {
       display: grid;
-      grid-template-columns: 0.85fr 1fr;
+      grid-template-columns: 0.95fr 1fr;
       gap: 56px;
+      align-items: center;
+    }
+    .about-visual {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 18px;
       align-items: center;
     }
     .about-photo {
       aspect-ratio: 4 / 5;
       border-radius: var(--radius);
-      background: linear-gradient(135deg, rgba(36, 124, 157, 0.12), rgba(201, 132, 56, 0.09));
-      border: 1px dashed var(--glass-border);
+      background: #FFFFFF;
+      border: 1px dashed rgba(21, 51, 43, 0.2);
       display: flex;
       flex-direction: column;
       align-items: center;
@@ -540,6 +865,7 @@
       gap: 12px;
       color: var(--text-muted);
     }
+    .about-photo:nth-child(2) { transform: translateY(36px); }
     .about-photo svg { width: 64px; height: 64px; opacity: 0.5; }
     .about-photo span { font-size: 13px; }
     .about-content .section-title { font-size: clamp(26px, 3.4vw, 38px); margin-top: 12px; }
@@ -550,9 +876,18 @@
       margin-bottom: 16px;
     }
     .about-content p { color: var(--text-muted); line-height: 1.75; }
-    .about-signature { margin-top: 28px; }
-    .about-signature strong { display: block; color: var(--white); font-size: 16px; }
-    .about-signature span { font-size: 14px; color: var(--text-muted); }
+    .about-signature {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 16px;
+      margin-top: 28px;
+    }
+    .founder-card {
+      border-left: 2px solid var(--accent);
+      padding-left: 14px;
+    }
+    .founder-card strong { display: block; color: var(--white); font-size: 16px; }
+    .founder-card span { font-size: 14px; color: var(--text-muted); }
     .values {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
@@ -565,19 +900,19 @@
       width: 48px;
       height: 48px;
       border-radius: 12px;
-      background: rgba(36, 124, 157, 0.1);
-      border: 1px solid rgba(36, 124, 157, 0.22);
+      background: rgba(232, 131, 58, 0.12);
+      border: 1px solid rgba(232, 131, 58, 0.22);
       display: flex;
       align-items: center;
       justify-content: center;
       margin-bottom: 16px;
     }
-    .value-icon svg { width: 22px; height: 22px; color: var(--accent); }
+    .value-icon svg { width: 22px; height: 22px; color: var(--success); }
     .value h4 { font-size: 17px; font-weight: 700; margin-bottom: 8px; }
     .value p { font-size: 14px; color: var(--text-muted); line-height: 1.65; }
 
     /* ── FAQ ── */
-    .faq { background: var(--primary-light); }
+    .faq { background: var(--surface); border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); }
     .faq-header { text-align: center; margin-bottom: 48px; }
     .faq-list {
       max-width: 780px;
@@ -603,7 +938,7 @@
       color: var(--white);
       transition: color 0.2s;
     }
-    .faq-question:hover { color: var(--accent); }
+    .faq-question:hover { color: var(--success); }
     .faq-question .icon {
       width: 28px;
       height: 28px;
@@ -613,7 +948,7 @@
       justify-content: center;
       transition: transform 0.3s;
     }
-    .faq-question .icon svg { width: 18px; height: 18px; color: var(--accent); }
+    .faq-question .icon svg { width: 18px; height: 18px; color: var(--success); }
     .faq-item.open .faq-question .icon { transform: rotate(45deg); }
     .faq-answer {
       max-height: 0;
@@ -634,17 +969,7 @@
       position: relative;
       overflow: hidden;
     }
-    .final-cta::before {
-      content: '';
-      position: absolute;
-      top: 50%;
-      left: 50%;
-      transform: translate(-50%, -50%);
-      width: 600px;
-      height: 600px;
-      background: radial-gradient(circle, rgba(36, 124, 157, 0.12) 0%, transparent 70%);
-      pointer-events: none;
-    }
+    .final-cta::before { display: none; }
     .final-cta .section-title { max-width: 600px; margin: 0 auto 16px; }
     .final-cta .section-subtitle { margin: 0 auto 40px; text-align: center; }
     .final-cta .contact-alt {
@@ -716,12 +1041,19 @@
 
     /* ── RESPONSIVE ── */
     @media (max-width: 1024px) {
-      .hero .container { grid-template-columns: 1fr; text-align: center; }
-      .hero-sub { margin: 0 auto 36px; }
-      .hero-trust { justify-content: center; }
-      .hero-visual { margin-top: 40px; }
-      .hero-graphic { max-width: 380px; }
+      .nav-links { display: none; }
+      .hero .container { grid-template-columns: 1fr; gap: 48px; }
+      .hero-content { max-width: 640px; }
+      .hero-visual { margin-top: 8px; }
+      .hero-graphic { max-width: 440px; }
+      .hero-graphic .center-badge { width: 138px; height: 138px; }
+      .hero-graphic .node:nth-child(4) { --orbit: 198px; }
+      .hero-graphic .node:nth-child(5) { --orbit: 198px; }
+      .hero-graphic .node:nth-child(6) { --orbit: 198px; }
+      .hero-graphic .node:nth-child(7) { --orbit: 120px; }
+      .hero-graphic .node:nth-child(8) { --orbit: 120px; }
       .about-main { gap: 40px; }
+      .about-photo:nth-child(2) { transform: translateY(24px); }
     }
 
     @media (max-width: 768px) {
@@ -732,15 +1064,34 @@
         grid-template-columns: 1fr;
         gap: 24px;
       }
-      .feature-row { grid-template-columns: 1fr; gap: 24px; }
+      .feature-row { grid-template-columns: 1fr; gap: 24px; padding: 24px; }
       .feature-row:nth-child(even) .feature-visual { order: 0; }
       .about-main { grid-template-columns: 1fr; gap: 32px; }
+      .about-visual { max-width: 520px; margin: 0 auto; }
+      .about-photo:nth-child(2) { transform: translateY(0); }
+      .about-signature { grid-template-columns: 1fr; }
       .values { margin-top: 48px; padding-top: 40px; }
       .steps-grid::before { display: none; }
       .stats-bar { gap: 32px; }
       .stat-number { font-size: 28px; }
+      .metrics-grid { grid-template-columns: repeat(2, 1fr); gap: 14px; }
+      .dashboard { padding: 24px 20px 26px; }
+      .dash-body { grid-template-columns: 1fr; gap: 30px; justify-items: center; }
+      .dash-bars { width: 100%; }
       footer .container { flex-direction: column; text-align: center; }
-      .hero-graphic { max-width: 300px; }
+      .hero h1 { letter-spacing: -1.2px; }
+      .hero-actions { width: 100%; }
+      .hero-actions .btn-primary { width: 100%; justify-content: center; }
+      .hero-graphic { max-width: 340px; }
+      .hero-graphic .node { width: 54px; height: 54px; top: calc(50% - 27px); left: calc(50% - 27px); }
+      .hero-graphic .node svg { width: 26px; height: 26px; }
+      .hero-graphic .center-badge { width: 104px; height: 104px; border-radius: 22px; }
+      .hero-graphic .center-badge svg { width: 36px; height: 36px; }
+      .hero-graphic .node:nth-child(4) { --orbit: 144px; }
+      .hero-graphic .node:nth-child(5) { --orbit: 144px; }
+      .hero-graphic .node:nth-child(6) { --orbit: 144px; }
+      .hero-graphic .node:nth-child(7) { --orbit: 86px; }
+      .hero-graphic .node:nth-child(8) { --orbit: 86px; }
     }
 
     /* ── COOKIE PLACEHOLDER ── */
@@ -786,7 +1137,12 @@
   <!-- NAV -->
   <nav id="nav">
     <div class="container">
-      <a href="#" class="logo">CRM<span>systems</span></a>
+      <a href="#" class="logo">client <span>orbit</span> systems</a>
+      <div class="nav-links">
+        <a href="#auftrag">Auftrag</a>
+        <a href="#proof">Ergebnisse</a>
+        <a href="#about">Team</a>
+      </div>
       <a href="#booking" class="nav-cta">Erstberatung buchen
         <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5 21 12m0 0-7.5 7.5M21 12H3"/></svg>
       </a>
@@ -797,18 +1153,26 @@
   <section class="hero">
     <div class="container">
       <div class="hero-content">
-        <h1>Jeder Kontakt, jeder Termin, jede Info — <span class="highlight">an einem Ort, der mitdenkt</span></h1>
-        <p class="hero-sub">Wir bauen dir ein CRM, in dem alle Kundendaten zentral liegen, jede Interaktion automatisch dokumentiert wird und kein Follow-up mehr untergeht — damit du dich um deine Kunden kümmerst statt um Notizzettel.</p>
-        <a href="#booking" class="btn-primary">
-          Kostenlose Erstberatung buchen
-          <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5 21 12m0 0-7.5 7.5M21 12H3"/></svg>
-        </a>
-        <div class="hero-trust">
-          <span>Unverbindlich · 30 Minuten · Kein Verkaufsdruck</span>
+        <span class="hero-badge">
+          <span class="hero-badge-dot"></span>
+          Aktuell freie Kapazitäten für neue Projekte
+        </span>
+        <h1>Wir bringen deinen Kundenkontakt <span class="highlight">in eine stabile Umlaufbahn</span></h1>
+        <p class="hero-sub">client orbit systems baut Unternehmen im DACH-Raum maßgeschneiderte Systeme rund um ihren Kundenkontakt: Systeme aufsetzen, Prozesse automatisieren, Transparenz schaffen — alles aus einer Hand. Ein Partner statt zehn Tools.</p>
+        <div class="hero-actions">
+          <a href="#booking" class="btn-primary">
+            Kostenlose Erstberatung buchen
+            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5 21 12m0 0-7.5 7.5M21 12H3"/></svg>
+          </a>
+          <a href="#auftrag" class="btn-text">
+            So funktioniert es
+            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5 21 12m0 0-7.5 7.5M21 12H3"/></svg>
+          </a>
         </div>
         <div class="hero-trust">
+          <span>Unverbindlich · 30 Minuten · Kein Verkaufsdruck</span>
           <div class="trust-badges">
-            <span class="trust-badge">DSGVO-konform</span>
+            <span class="trust-badge">Schnell startklar</span>
             <span class="trust-badge">DACH-Raum</span>
           </div>
         </div>
@@ -835,99 +1199,54 @@
           <div class="node">
             <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M3 13.125C3 12.504 3.504 12 4.125 12h2.25c.621 0 1.125.504 1.125 1.125v6.75C7.5 20.496 6.996 21 6.375 21h-2.25A1.125 1.125 0 0 1 3 19.875v-6.75ZM9.75 8.625c0-.621.504-1.125 1.125-1.125h2.25c.621 0 1.125.504 1.125 1.125v11.25c0 .621-.504 1.125-1.125 1.125h-2.25a1.125 1.125 0 0 1-1.125-1.125V8.625ZM16.5 4.125c0-.621.504-1.125 1.125-1.125h2.25C20.496 3 21 3.504 21 4.125v15.75c0 .621-.504 1.125-1.125 1.125h-2.25a1.125 1.125 0 0 1-1.125-1.125V4.125Z"/></svg>
           </div>
-          <div class="node">
-            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M21.75 6.75v10.5a2.25 2.25 0 0 1-2.25 2.25h-15a2.25 2.25 0 0 1-2.25-2.25V6.75m19.5 0A2.25 2.25 0 0 0 19.5 4.5h-15a2.25 2.25 0 0 0-2.25 2.25m19.5 0v.243a2.25 2.25 0 0 1-1.07 1.916l-7.5 4.615a2.25 2.25 0 0 1-2.36 0L3.32 8.91a2.25 2.25 0 0 1-1.07-1.916V6.75"/></svg>
-          </div>
-
           <div class="center-badge">
             <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M18 18.72a9.094 9.094 0 0 0 3.741-.479 3 3 0 0 0-4.682-2.72m.94 3.198.001.031c0 .225-.012.447-.037.666A11.944 11.944 0 0 1 12 21c-2.17 0-4.207-.576-5.963-1.584A6.062 6.062 0 0 1 6 18.719m12 0a5.971 5.971 0 0 0-.941-3.197m0 0A5.995 5.995 0 0 0 12 12.75a5.995 5.995 0 0 0-5.058 2.772m0 0a3 3 0 0 0-4.681 2.72 8.986 8.986 0 0 0 3.74.477m.94-3.197a5.971 5.971 0 0 0-.94 3.197M15 6.75a3 3 0 1 1-6 0 3 3 0 0 1 6 0Zm6 3a2.25 2.25 0 1 1-4.5 0 2.25 2.25 0 0 1 4.5 0Zm-13.5 0a2.25 2.25 0 1 1-4.5 0 2.25 2.25 0 0 1 4.5 0Z"/></svg>
-            <span>CRM</span>
+            <span>KUNDEN</span>
           </div>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- PROBLEM / VERGLEICH -->
-  <section class="problems">
-    <div class="container">
-      <div class="problems-header reveal">
-        <span class="section-label">Das Problem</span>
-        <h2 class="section-title">Kommt dir das bekannt vor?</h2>
-        <p class="section-subtitle">Die meisten KMUs verlieren keine Kunden, weil ihr Angebot schlecht ist — sondern weil das Wissen über die Kunden verstreut ist und Follow-ups untergehen. Der Unterschied:</p>
-      </div>
-      <div class="compare">
-        <div class="compare-col compare-bad reveal">
-          <span class="compare-tag">Ohne System</span>
-          <ul class="compare-list">
-            <li><svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.8" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="m9.75 9.75 4.5 4.5m0-4.5-4.5 4.5M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0Z"/></svg>Kundeninfos verteilt über Excel, Mail-Postfach, Notizzettel und Köpfe — niemand findet was.</li>
-            <li><svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.8" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="m9.75 9.75 4.5 4.5m0-4.5-4.5 4.5M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0Z"/></svg>Follow-up-Termine und Rückrufe werden vergessen — Kunden fühlen sich nicht ernst genommen.</li>
-            <li><svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.8" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="m9.75 9.75 4.5 4.5m0-4.5-4.5 4.5M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0Z"/></svg>Niemand weiß, wann der letzte Kontakt war oder was zuletzt besprochen wurde.</li>
-            <li><svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.8" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="m9.75 9.75 4.5 4.5m0-4.5-4.5 4.5M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0Z"/></svg>Wenn ein Mitarbeiter geht, geht das gesamte Wissen über seine Kunden mit.</li>
-            <li><svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.8" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="m9.75 9.75 4.5 4.5m0-4.5-4.5 4.5M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0Z"/></svg>Keiner sieht, welcher Deal als Nächstes ansteht — verkauft wird aus dem Bauch heraus.</li>
-          </ul>
-        </div>
-        <div class="compare-col compare-good reveal">
-          <span class="compare-tag">Mit CRMsystems</span>
-          <ul class="compare-list">
-            <li><svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.8" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12.75 11.25 15 15 9.75M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0Z"/></svg>Alle Kundendaten zentral — komplette Historie auf einen Klick, von überall abrufbar.</li>
-            <li><svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.8" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12.75 11.25 15 15 9.75M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0Z"/></svg>Automatische Erinnerungen an jedes Follow-up, jeden Rückruf, jede Wiedervorlage.</li>
-            <li><svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.8" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12.75 11.25 15 15 9.75M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0Z"/></svg>Jeder Anruf, jede Mail, jeder Termin wird automatisch dokumentiert — lückenlos.</li>
-            <li><svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.8" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12.75 11.25 15 15 9.75M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0Z"/></svg>Das Wissen bleibt im System — unabhängig davon, wer im Team gerade dran ist.</li>
-            <li><svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.8" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12.75 11.25 15 15 9.75M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0Z"/></svg>Pipeline & Aufgaben im Blick — du weißt jederzeit, was als Nächstes ansteht.</li>
-          </ul>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- SOLUTION -->
-  <section class="solution">
+  <!-- UNSER AUFTRAG -->
+  <section class="solution" id="auftrag">
     <div class="container">
       <div class="solution-header reveal">
-        <span class="section-label">Die Lösung</span>
-        <h2 class="section-title">Dein CRM — einmal aufgebaut, arbeitet es für dich mit</h2>
-        <p class="section-subtitle">CRMsystems baut dir eine zentrale Kundenplattform, in der jeder Kontakt, jede Interaktion und jeder Termin zusammenläuft. Kein Zettelchaos, keine zehn Tools — ein System, in dem alles ineinandergreift.</p>
+        <span class="section-label">Unser Auftrag</span>
+        <h2 class="section-title">Damit kein Kundenkontakt im Chaos untergeht</h2>
+        <p class="section-subtitle">Die meisten KMUs verlieren keine Kunden, weil ihr Angebot schlecht ist — sondern weil Kundeninfos verstreut sind und Follow-ups untergehen. Unser Auftrag: alles rund um deinen Kundenkontakt in ein System bringen. Wir setzen auf drei Säulen.</p>
       </div>
       <div class="solution-features">
         <div class="feature-row reveal">
           <div class="feature-visual">
-            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M15 19.128a9.38 9.38 0 0 0 2.625.372 9.337 9.337 0 0 0 4.121-.952 4.125 4.125 0 0 0-7.533-2.493M15 19.128v-.003c0-1.113-.285-2.16-.786-3.07M15 19.128v.106A12.318 12.318 0 0 1 8.624 21c-2.331 0-4.512-.645-6.374-1.766l-.001-.109a6.375 6.375 0 0 1 11.964-3.07M12 6.375a3.375 3.375 0 1 1-6.75 0 3.375 3.375 0 0 1 6.75 0Zm8.25 2.25a2.625 2.625 0 1 1-5.25 0 2.625 2.625 0 0 1 5.25 0Z"/></svg>
+            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M9.594 3.94c.09-.542.56-.94 1.11-.94h2.593c.55 0 1.02.398 1.11.94l.213 1.281c.063.374.313.686.645.87.074.04.147.083.22.127.324.196.72.257 1.075.124l1.217-.456a1.125 1.125 0 0 1 1.37.49l1.296 2.247a1.125 1.125 0 0 1-.26 1.431l-1.003.827c-.293.24-.438.613-.43.992a7.723 7.723 0 0 1 0 .255c-.008.378.137.75.43.991l1.004.827c.424.35.534.955.26 1.43l-1.298 2.247a1.125 1.125 0 0 1-1.369.491l-1.217-.456c-.355-.133-.75-.072-1.076.124a6.47 6.47 0 0 1-.22.128c-.331.183-.581.495-.644.869l-.213 1.281c-.09.543-.56.94-1.11.94h-2.594c-.55 0-1.019-.398-1.11-.94l-.213-1.281c-.062-.374-.312-.686-.644-.87a6.52 6.52 0 0 1-.22-.127c-.325-.196-.72-.257-1.076-.124l-1.217.456a1.125 1.125 0 0 1-1.369-.49l-1.297-2.247a1.125 1.125 0 0 1 .26-1.431l1.004-.827c.292-.24.437-.613.43-.991a6.932 6.932 0 0 1 0-.255c.007-.38-.138-.751-.43-.992l-1.004-.827a1.125 1.125 0 0 1-.26-1.43l1.297-2.247a1.125 1.125 0 0 1 1.37-.491l1.216.456c.356.133.751.072 1.076-.124.072-.044.146-.086.22-.128.332-.183.582-.495.644-.869l.214-1.281Z"/><path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 1 1-6 0 3 3 0 0 1 6 0Z"/></svg>
           </div>
           <div class="feature-text">
-            <span class="feature-step">01 · ZENTRALE</span>
-            <h3>Die 360°-Kundenakte</h3>
-            <p>Jeder Kunde bekommt ein vollständiges Profil: Kontaktdaten, offene Angebote, Verträge, Notizen, Dokumente und die komplette Historie. Alles an einem Ort, für dein ganzes Team in Sekunden auffindbar — statt Suchen über fünf Systeme.</p>
+            <span class="feature-step">01 · SYSTEME AUFSETZEN</span>
+            <h3>Das Fundament für deinen Kundenkontakt</h3>
+            <p>Wir richten die Tools ein, auf denen alles aufbaut — sauber konfiguriert und auf eure Abläufe abgestimmt. So arbeitet ihr ab Tag eins auf einer verlässlichen Basis, statt Insellösungen zusammenzustückeln.</p>
+            <ul class="feature-list">
+              <li>CRM einrichten &amp; konfigurieren</li>
+              <li>KI-Integrationen einrichten</li>
+              <li>Website-Chatbot integrieren</li>
+            </ul>
           </div>
         </div>
         <div class="feature-row reveal">
           <div class="feature-visual">
-            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M2.25 12.76c0 1.6 1.123 2.994 2.707 3.227 1.087.16 2.185.283 3.293.369V21l4.184-4.183a1.14 1.14 0 0 1 .778-.332 48.294 48.294 0 0 0 5.83-.498c1.585-.233 2.708-1.626 2.708-3.228V6.741c0-1.602-1.123-2.995-2.707-3.228A48.394 48.394 0 0 0 12 3c-2.392 0-4.744.175-7.043.513C3.373 3.746 2.25 5.14 2.25 6.741v6.018Z"/></svg>
+            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="m3.75 13.5 10.5-11.25L12 10.5h8.25L9.75 21.75 12 13.5H3.75Z"/></svg>
           </div>
           <div class="feature-text">
-            <span class="feature-step">02 · KONTAKTHISTORIE</span>
-            <h3>Lückenlose Interaktions-Dokumentation</h3>
-            <p>Jeder Anruf, jede E-Mail, jede WhatsApp und jeder Termin wird automatisch dem richtigen Kunden zugeordnet. Du öffnest ein Profil und siehst auf einen Blick, was wann besprochen wurde — ganz egal, wer im Team den Kontakt hatte.</p>
-          </div>
-        </div>
-        <div class="feature-row reveal">
-          <div class="feature-visual">
-            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M14.857 17.082a23.848 23.848 0 0 0 5.454-1.31A8.967 8.967 0 0 1 18 9.75V9A6 6 0 0 0 6 9v.75a8.967 8.967 0 0 1-2.312 6.022c1.733.64 3.56 1.085 5.455 1.31m5.714 0a24.255 24.255 0 0 1-5.714 0m5.714 0a3 3 0 1 1-5.714 0"/></svg>
-          </div>
-          <div class="feature-text">
-            <span class="feature-step">03 · FOLLOW-UPS</span>
-            <h3>Nie wieder eine Wiedervorlage vergessen</h3>
-            <p>Zu jedem Kunden legst du Follow-ups, Rückrufe und Aufgaben an — das CRM erinnert dich automatisch zur richtigen Zeit. Wiederkehrende Aufgaben, fällige Angebote, ablaufende Verträge: alles taucht von selbst auf deiner To-do-Liste auf, bevor es zu spät ist.</p>
-          </div>
-        </div>
-        <div class="feature-row reveal">
-          <div class="feature-visual">
-            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M6.75 3v2.25M17.25 3v2.25M3 18.75V7.5a2.25 2.25 0 0 1 2.25-2.25h13.5A2.25 2.25 0 0 1 21 7.5v11.25m-18 0A2.25 2.25 0 0 0 5.25 21h13.5A2.25 2.25 0 0 0 21 18.75m-18 0v-7.5A2.25 2.25 0 0 1 5.25 9h13.5A2.25 2.25 0 0 1 21 11.25v7.5m-9-6h.008v.008H12v-.008ZM12 15h.008v.008H12V15Zm0 2.25h.008v.008H12v-.008ZM9.75 15h.008v.008H9.75V15Zm0 2.25h.008v.008H9.75v-.008ZM7.5 15h.008v.008H7.5V15Zm0 2.25h.008v.008H7.5v-.008Zm6.75-4.5h.008v.008h-.008v-.008Zm0 2.25h.008v.008h-.008V15Zm0 2.25h.008v.008h-.008v-.008Zm2.25-4.5h.008v.008H16.5v-.008Zm0 2.25h.008v.008H16.5V15Z"/></svg>
-          </div>
-          <div class="feature-text">
-            <span class="feature-step">04 · TERMINE</span>
-            <h3>Terminplanung mit automatischen Erinnerungen</h3>
-            <p>Termine werden direkt am Kundenprofil geplant und mit deinem Kalender synchronisiert. Kunden bekommen automatisch Bestätigungen und Erinnerungen per E-Mail oder SMS — das senkt No-Shows spürbar. Dein Team sieht jederzeit, wer wann welchen Termin hat.</p>
+            <span class="feature-step">02 · PROZESSE AUTOMATISIEREN</span>
+            <h3>Wiederkehrendes läuft von selbst</h3>
+            <p>Von der ersten Anfrage bis zum Follow-up: Wir automatisieren die Abläufe, die sonst Zeit kosten oder vergessen werden — zuverlässig, im Hintergrund, rund um die Uhr.</p>
+            <ul class="feature-list">
+              <li>Messe-Leads erfassen &amp; nachfassen</li>
+              <li>Terminvergabe &amp; Erinnerungen</li>
+              <li>Angebots- &amp; Follow-up-Sequenzen</li>
+              <li>Kundenreaktivierung &amp; Bewertungsanfragen</li>
+              <li>Individuelle Geschäftsprozesse automatisieren</li>
+            </ul>
           </div>
         </div>
         <div class="feature-row reveal">
@@ -935,19 +1254,12 @@
             <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M3 13.125C3 12.504 3.504 12 4.125 12h2.25c.621 0 1.125.504 1.125 1.125v6.75C7.5 20.496 6.996 21 6.375 21h-2.25A1.125 1.125 0 0 1 3 19.875v-6.75ZM9.75 8.625c0-.621.504-1.125 1.125-1.125h2.25c.621 0 1.125.504 1.125 1.125v11.25c0 .621-.504 1.125-1.125 1.125h-2.25a1.125 1.125 0 0 1-1.125-1.125V8.625ZM16.5 4.125c0-.621.504-1.125 1.125-1.125h2.25C20.496 3 21 3.504 21 4.125v15.75c0 .621-.504 1.125-1.125 1.125h-2.25a1.125 1.125 0 0 1-1.125-1.125V4.125Z"/></svg>
           </div>
           <div class="feature-text">
-            <span class="feature-step">05 · PIPELINE</span>
-            <h3>Verkaufschancen & Dashboard</h3>
-            <p>Jede Anfrage und jedes Angebot wandert sichtbar durch deine Pipeline — von „neu“ bis „gewonnen“. Im Dashboard siehst du auf einen Blick: offene Deals, erwarteter Umsatz, fällige Aufgaben und die Auslastung deines Teams. Entscheidungen mit Zahlen statt Bauchgefühl.</p>
-          </div>
-        </div>
-        <div class="feature-row reveal">
-          <div class="feature-visual">
-            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M18 18.72a9.094 9.094 0 0 0 3.741-.479 3 3 0 0 0-4.682-2.72m.94 3.198.001.031c0 .225-.012.447-.037.666A11.944 11.944 0 0 1 12 21c-2.17 0-4.207-.576-5.963-1.584A6.062 6.062 0 0 1 6 18.719m12 0a5.971 5.971 0 0 0-.941-3.197m0 0A5.995 5.995 0 0 0 12 12.75a5.995 5.995 0 0 0-5.058 2.772m0 0a3 3 0 0 0-4.681 2.72 8.986 8.986 0 0 0 3.74.477m.94-3.197a5.971 5.971 0 0 0-.94 3.197M15 6.75a3 3 0 1 1-6 0 3 3 0 0 1 6 0Zm6 3a2.25 2.25 0 1 1-4.5 0 2.25 2.25 0 0 1 4.5 0Zm-13.5 0a2.25 2.25 0 1 1-4.5 0 2.25 2.25 0 0 1 4.5 0Z"/></svg>
-          </div>
-          <div class="feature-text">
-            <span class="feature-step">06 · TEAM</span>
-            <h3>Zusammenarbeit ohne Reibungsverluste</h3>
-            <p>Aufgaben zuweisen, Kunden übergeben, intern Notizen hinterlassen — alles direkt am Kontakt. Wenn jemand krank ist oder kündigt, übernimmt das Team nahtlos, weil der gesamte Kontext im System steht. Jeder sieht genau das, was er sehen darf — sauber über Rechte geregelt.</p>
+            <span class="feature-step">03 · TRANSPARENZ SCHAFFEN</span>
+            <h3>Überblick statt Bauchgefühl</h3>
+            <p>Du siehst jederzeit, was läuft: klare Zahlen zu Kunden, Terminen und offenen Vorgängen — übersichtlich an einem Ort, in Echtzeit. So triffst du Entscheidungen mit Fakten statt aus dem Bauch.</p>
+            <ul class="feature-list">
+              <li>Dashboards &amp; Reporting</li>
+            </ul>
           </div>
         </div>
       </div>
@@ -959,7 +1271,7 @@
     <div class="container">
       <div class="steps-header reveal">
         <span class="section-label">Der Ablauf</span>
-        <h2 class="section-title">In 3 Schritten zu deinem CRM</h2>
+        <h2 class="section-title">In 3 Schritten zu deinem System</h2>
       </div>
       <div class="steps-grid">
         <div class="step reveal">
@@ -970,12 +1282,12 @@
         <div class="step reveal">
           <div class="step-number">02</div>
           <h3>Aufbau & Datenübernahme</h3>
-          <p>Wir richten dein CRM passend zu deinen Prozessen ein, übernehmen deine bestehenden Kontakte aus Excel & Co. und verbinden E-Mail, Kalender und Telefonie — getestet und startklar.</p>
+          <p>Wir bauen dein System passend zu deinen Prozessen, übernehmen bestehende Daten aus Excel & Co. und verbinden eure Tools und Kanäle — getestet und startklar.</p>
         </div>
         <div class="step reveal">
           <div class="step-number">03</div>
           <h3>Dein Team arbeitet drin</h3>
-          <p>Nach einer kurzen Einschulung läuft alles im System: Kontakte, Termine, Follow-ups und Pipeline. Kein Lead und kein Kunde fällt mehr durchs Raster — und du behältst den Überblick.</p>
+          <p>Nach einer kurzen Einschulung läuft alles im System: Kontakte, Termine, Follow-ups und Pipeline. Kein Kunde verlässt mehr seine Umlaufbahn — und du behältst jederzeit den Überblick.</p>
         </div>
       </div>
     </div>
@@ -988,74 +1300,94 @@
         <div class="about-visual reveal">
           <div class="about-photo">
             <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.2" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M15.75 6a3.75 3.75 0 1 1-7.5 0 3.75 3.75 0 0 1 7.5 0ZM4.501 20.118a7.5 7.5 0 0 1 14.998 0A17.933 17.933 0 0 1 12 21.75c-2.676 0-5.216-.584-7.499-1.632Z"/></svg>
-            <span>Foto-Platzhalter</span>
+            <span>Foto Gründer 1</span>
+          </div>
+          <div class="about-photo">
+            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.2" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M15.75 6a3.75 3.75 0 1 1-7.5 0 3.75 3.75 0 0 1 7.5 0ZM4.501 20.118a7.5 7.5 0 0 1 14.998 0A17.933 17.933 0 0 1 12 21.75c-2.676 0-5.216-.584-7.499-1.632Z"/></svg>
+            <span>Foto Gründer 2</span>
           </div>
         </div>
         <div class="about-content reveal">
           <span class="section-label">Wer wir sind</span>
-          <h2 class="section-title">Die Menschen hinter CRMsystems</h2>
-          <p class="about-lead">[Platzhalter] Wir haben CRMsystems gegründet, weil wir immer wieder dasselbe gesehen haben: gute Unternehmen mit treuen Kunden, die trotzdem Aufträge verlieren — nicht aus Mangel an Beziehung, sondern weil das Wissen über die Kunden im Kopf einzelner Leute steckt statt im System.</p>
+          <h2 class="section-title">Die Menschen hinter client orbit systems</h2>
+          <p class="about-lead">[Platzhalter] Wir haben client orbit systems gegründet, weil wir immer wieder dasselbe gesehen haben: gute Unternehmen mit treuen Kunden, die trotzdem Aufträge verlieren — nicht aus Mangel an Beziehung, sondern weil das Wissen über die Kunden im Kopf einzelner Leute steckt statt in einer gemeinsamen Umlaufbahn.</p>
           <p>[Platzhalter] Hier kommt eure Geschichte hin — wie ihr angefangen habt, was euch antreibt und warum ihr genau wisst, wie man Kundenbeziehungen sauber und planbar managt. Ersetzt diesen Text durch eure echte Story.</p>
           <div class="about-signature">
-            <strong>[Gründername]</strong>
-            <span>Gründer · CRMsystems</span>
+            <div class="founder-card">
+              <strong>[Gründername 1]</strong>
+              <span>Gründer · client orbit systems</span>
+            </div>
+            <div class="founder-card">
+              <strong>[Gründername 2]</strong>
+              <span>Gründer · client orbit systems</span>
+            </div>
           </div>
-        </div>
-      </div>
-      <div class="values reveal">
-        <div class="value">
-          <div class="value-icon">
-            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12.75 11.25 15 15 9.75m-3-7.036A11.959 11.959 0 0 1 3.598 6 11.99 11.99 0 0 0 3 9.749c0 5.592 3.824 10.29 9 11.623 5.176-1.332 9-6.03 9-11.622 0-1.31-.21-2.571-.598-3.751h-.152c-3.196 0-6.1-1.249-8.25-3.286Z"/></svg>
-          </div>
-          <h4>DSGVO von Anfang an</h4>
-          <p>Kundendaten sind heikel. Wir richten dein CRM so ein, dass Datenschutz und Rechte sauber geregelt sind — nicht als Nachgedanke.</p>
-        </div>
-        <div class="value">
-          <div class="value-icon">
-            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M2.036 12.322a1.012 1.012 0 0 1 0-.639C3.423 7.51 7.36 4.5 12 4.5c4.638 0 8.573 3.007 9.963 7.178.07.207.07.431 0 .639C20.577 16.49 16.64 19.5 12 19.5c-4.638 0-8.573-3.007-9.963-7.178Z"/><path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 1 1-6 0 3 3 0 0 1 6 0Z"/></svg>
-          </div>
-          <h4>Volle Transparenz</h4>
-          <p>Du siehst jederzeit, was im System passiert: welcher Kunde wann kontaktiert wurde, was offen ist und wo es hakt. Kein Blabla.</p>
-        </div>
-        <div class="value">
-          <div class="value-icon">
-            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M16.5 10.5V6.75a4.5 4.5 0 1 0-9 0v3.75m-.75 11.25h10.5a2.25 2.25 0 0 0 2.25-2.25v-6.75a2.25 2.25 0 0 0-2.25-2.25H6.75a2.25 2.25 0 0 0-2.25 2.25v6.75a2.25 2.25 0 0 0 2.25 2.25Z"/></svg>
-          </div>
-          <h4>Deine Daten gehören dir</h4>
-          <p>CRM, Kontakte und die komplette Historie bleiben deins — jederzeit exportierbar, auch wenn du irgendwann ohne uns weitermachst.</p>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- SOCIAL PROOF -->
-  <section class="proof">
+  <!-- ERGEBNISSE / DATEN -->
+  <section class="metrics" id="proof">
     <div class="container">
       <div class="proof-header reveal">
-        <span class="section-label">Ergebnisse</span>
-        <h2 class="section-title">Was unsere Kunden erreicht haben</h2>
+        <span class="section-label">In Zahlen</span>
+        <h2 class="section-title">Kundenresultate auf einen Blick</h2>
+        <p class="section-subtitle">Wir machen sichtbar, was aus Kundenkontakten entsteht – von der Lead-Erfassung bis zum neuen Auftrag.</p>
       </div>
-      <div class="featured-testimonial reveal">
-        <span class="quote-mark">"</span>
-        <span class="badge">0 vergessene Follow-ups seit Einführung</span>
-        <blockquote>"Platzhalter — echtes Testimonial wird eingefügt. Hier steht das Feedback eines zufriedenen Kunden darüber, wie CRMsystems Ordnung in seine Kundenbeziehungen gebracht hat und welche konkreten Ergebnisse er erreicht hat."</blockquote>
-        <div class="testimonial-author">
-          <strong>[Name] · Geschäftsführer</strong>
-          [Firma]
+
+      <div class="metrics-grid reveal">
+        <div class="metric-card">
+          <div class="metric-value" data-target="487">0</div>
+          <div class="metric-label">Leads erfasst</div>
+        </div>
+        <div class="metric-card">
+          <div class="metric-value" data-target="89">0</div>
+          <div class="metric-label">Termine vereinbart</div>
+        </div>
+        <div class="metric-card">
+          <div class="metric-value" data-target="12">0</div>
+          <div class="metric-label">Neue Aufträge entstanden</div>
         </div>
       </div>
-      <div class="stats-bar reveal">
-        <div class="stat">
-          <div class="stat-number">100%</div>
-          <div class="stat-label">Kundendaten zentral</div>
+
+      <div class="dashboard reveal">
+        <div class="dash-head">
+          <div>
+            <span class="dash-title">Kundenüberblick</span>
+            <span class="dash-sub">Letzte 30 Tage</span>
+          </div>
+          <span class="dash-live"><span class="dash-live-dot"></span>Live</span>
         </div>
-        <div class="stat">
-          <div class="stat-number">&lt; 14 Tage</div>
-          <div class="stat-label">bis dein CRM steht</div>
-        </div>
-        <div class="stat">
-          <div class="stat-number">5 Std.</div>
-          <div class="stat-label">weniger Suche pro Woche</div>
+        <div class="dash-body">
+          <div class="dash-bars">
+            <div class="dash-bar">
+              <div class="dash-bar-top"><span>Anfragen beantwortet</span><span class="dash-bar-val" data-target="96" data-suffix="%">0</span></div>
+              <div class="bar-track"><div class="bar-fill" style="--w:96%"></div></div>
+            </div>
+            <div class="dash-bar">
+              <div class="dash-bar-top"><span>Follow-ups erledigt</span><span class="dash-bar-val" data-target="91" data-suffix="%">0</span></div>
+              <div class="bar-track"><div class="bar-fill" style="--w:91%"></div></div>
+            </div>
+            <div class="dash-bar">
+              <div class="dash-bar-top"><span>Termine wahrgenommen</span><span class="dash-bar-val" data-target="84" data-suffix="%">0</span></div>
+              <div class="bar-track"><div class="bar-fill" style="--w:84%"></div></div>
+            </div>
+            <div class="dash-bar">
+              <div class="dash-bar-top"><span>Reaktivierte Kunden</span><span class="dash-bar-val" data-target="46" data-suffix="%">0</span></div>
+              <div class="bar-track"><div class="bar-fill" style="--w:46%"></div></div>
+            </div>
+          </div>
+          <div class="dash-ring">
+            <svg viewBox="0 0 120 120">
+              <circle class="ring-bg" cx="60" cy="60" r="52"></circle>
+              <circle class="ring-fg" cx="60" cy="60" r="52"></circle>
+            </svg>
+            <div class="ring-center">
+              <strong data-target="92" data-suffix="%">0</strong>
+              <span>Datenqualität</span>
+            </div>
+          </div>
         </div>
       </div>
     </div>
@@ -1080,11 +1412,11 @@
         </div>
         <div class="faq-item reveal">
           <button class="faq-question" aria-expanded="false">
-            <span>Ist das Ganze DSGVO-konform?</span>
+            <span>Kann ich später noch wechseln?</span>
             <span class="icon"><svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M12 4.5v15m7.5-7.5h-15"/></svg></span>
           </button>
           <div class="faq-answer">
-            <p>Ja. Wir richten das CRM datenschutzkonform ein: Zugriffsrechte pro Mitarbeiter, nachvollziehbare Protokolle, Lösch- und Auskunftsfunktionen und Hosting im europäischen Raum. So erfüllst du deine Pflichten beim Umgang mit Kundendaten, ohne dich selbst durch die DSGVO kämpfen zu müssen.</p>
+            <p>Ja. Dein System bleibt nachvollziehbar aufgebaut, deine Daten sind exportierbar und du behältst jederzeit den Überblick. Wir bauen so, dass du handlungsfähig bleibst statt abhängig zu werden.</p>
           </div>
         </div>
         <div class="faq-item reveal">
@@ -1132,13 +1464,13 @@
     <div class="container">
       <div class="reveal">
         <span class="section-label">Nächster Schritt</span>
-        <h2 class="section-title">Bereit für Ordnung in deinen Kundenbeziehungen?</h2>
+        <h2 class="section-title">Bereit, deine Kunden in eine stabile Umlaufbahn zu bringen?</h2>
         <p class="section-subtitle">In 30 Minuten schauen wir uns an, wie ihr heute mit Kundendaten arbeitet und wie dein CRM aussehen kann. Kostenlos, unverbindlich, ohne Verkaufsdruck.</p>
         <a href="#booking" class="btn-primary">
           Jetzt Erstberatung buchen
           <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5 21 12m0 0-7.5 7.5M21 12H3"/></svg>
         </a>
-        <p class="contact-alt">Oder schreib uns direkt: <a href="mailto:info@crmsystems.at">info@crmsystems.at</a> · <a href="tel:+43123456789">+43 123 456 789</a></p>
+        <p class="contact-alt">Oder schreib uns direkt: <a href="mailto:info@clientorbit.systems">info@clientorbit.systems</a> · <a href="tel:+43123456789">+43 123 456 789</a></p>
       </div>
     </div>
   </section>
@@ -1146,7 +1478,7 @@
   <!-- FOOTER -->
   <footer>
     <div class="container">
-      <a href="#" class="logo">CRM<span>systems</span></a>
+      <a href="#" class="logo">client <span>orbit</span> systems</a>
       <div class="footer-links">
         <a href="#">Impressum</a>
         <a href="#">Datenschutz</a>
@@ -1160,7 +1492,7 @@
           <svg xmlns="http://www.w3.org/2000/svg" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zM12 0C8.741 0 8.333.014 7.053.072 2.695.272.273 2.69.073 7.052.014 8.333 0 8.741 0 12c0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98C8.333 23.986 8.741 24 12 24c3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98C15.668.014 15.259 0 12 0zm0 5.838a6.162 6.162 0 1 0 0 12.324 6.162 6.162 0 0 0 0-12.324zM12 16a4 4 0 1 1 0-8 4 4 0 0 1 0 8zm6.406-11.845a1.44 1.44 0 1 0 0 2.881 1.44 1.44 0 0 0 0-2.881z"/></svg>
         </a>
       </div>
-      <p class="footer-copy">&copy; 2026 CRMsystems. Alle Rechte vorbehalten.</p>
+      <p class="footer-copy">&copy; 2026 client orbit systems. Alle Rechte vorbehalten.</p>
     </div>
   </footer>
 
@@ -1208,6 +1540,36 @@
       });
     }, { threshold: 0.15, rootMargin: '0px 0px -40px 0px' });
     reveals.forEach(el => observer.observe(el));
+
+    // Animierte Zähler (Ergebnisse / Dashboard)
+    const counters = document.querySelectorAll('[data-target]');
+    const counterObserver = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          animateCounter(entry.target);
+          counterObserver.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.6 });
+    counters.forEach(el => counterObserver.observe(el));
+
+    function animateCounter(el) {
+      const target = parseFloat(el.dataset.target);
+      const decimals = parseInt(el.dataset.decimals || '0', 10);
+      const prefix = el.dataset.prefix || '';
+      const suffix = el.dataset.suffix || '';
+      const duration = 1600;
+      const start = performance.now();
+      const format = (v) => prefix + v.toFixed(decimals).replace('.', ',') + suffix;
+      function tick(now) {
+        const p = Math.min((now - start) / duration, 1);
+        const eased = 1 - Math.pow(1 - p, 3);
+        el.textContent = format(target * eased);
+        if (p < 1) requestAnimationFrame(tick);
+        else el.textContent = format(target);
+      }
+      requestAnimationFrame(tick);
+    }
 
     // Cookie banner
     if (!localStorage.getItem('cookies_set')) {
